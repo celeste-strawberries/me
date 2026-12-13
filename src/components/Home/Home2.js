@@ -8,39 +8,28 @@ function Home2() {
         <Row>
           <Col md={12} className="home-about-description">
             <h1 style={{ fontSize: "2.6em" }}>
-              LET ME <span className="purple"> INTRODUCE </span> MYSELF
+              MY APPROACH TO{" "}
+              <span className="purple">AI ENGINEERING</span>
             </h1>
             <p className="home-about-body">
               I’m Ahmed Ridha Lazhari, a third-year Artificial Intelligence
               engineering student at ESPRIT in Tunisia.
               <br />
               <br />
-              I’m proficient in
-              <i>
-                <b className="purple">
-                  {" "}
-                  Python, Rust, TypeScript, JavaScript, C++, and Kotlin{" "}
-                </b>
-              </i>
-              — and I enjoy building practical AI and software systems.
+              My focus is
+              <b className="purple"> applied AI engineering</b>, especially
+              local language models, computer vision, and practical model
+              integration.
               <br />
               <br />
-              My key areas of interest include developing
-              <i>
-                <b className="purple">
-                  {" "}
-                  AI tools, local language-model systems, and IoT prototypes{" "}
-                </b>
-              </i>
-              that connect useful software with the real world.
+              I build the software around AI systems too: data workflows,
+              APIs, and applications that make models useful in practice.
               <br />
               <br />
-              Whenever possible, I love building projects with
-              <b className="purple"> Python </b> and modern frameworks like{" "}
-              <i>
-                <b className="purple">React.js</b> and{" "}
-                <b className="purple">Rust</b>.
-              </i>
+              My core tools include{" "}
+              <b className="purple">Python, Rust, C++, and ONNX Runtime</b>,
+              alongside the web and data technologies used to deliver complete
+              AI applications.
             </p>
           </Col>
         </Row>

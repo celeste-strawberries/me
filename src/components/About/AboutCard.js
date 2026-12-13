@@ -14,8 +14,8 @@ function AboutCard() {
             <span className="purple">Artificial Intelligence</span> at{" "}
             <span className="purple">ESPRIT</span>, class 3AI5.
             <br />
-            I build practical AI and software systems, from local language-model
-            tooling to hardware-connected prototypes.
+            My focus is applied AI engineering: integrating local language
+            models and computer-vision tools into practical software systems.
             <br />
             <br />
             Languages: <span className="purple">English (B2)</span> and{" "}

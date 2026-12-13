@@ -7,9 +7,10 @@ function Type() {
       options={{
         strings: [
           "AI Engineering Student",
-          "AI Engineer",
-          "Full-Stack Developer",
-          "Hardware and IoT Builder",
+          "Aspiring AI Engineer",
+          "Applied AI Systems",
+          "Local Language Models",
+          "Computer Vision",
         ],
         autoStart: true,
         loop: true,

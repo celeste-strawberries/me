@@ -10,34 +10,27 @@ function Projects() {
       <Particle />
       <Container>
         <h1 className="project-heading">
-          Selected <strong className="purple">Projects</strong>
+          AI Engineering <strong className="purple">Projects</strong>
         </h1>
         <p style={{ color: "white" }}>
-          A few systems I’ve been building across AI, media, mobile, and IoT.
+          Applied AI work alongside supporting software, data, and systems projects.
         </p>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
           <Col md={4} className="project-card">
             <ProjectCard
-              icon={FiZap}
-              category="Energy monitoring · IoT"
-              title="Mieruka"
-              description="A household energy-monitoring prototype that visualizes appliance consumption, highlights potential waste, and provides utility-level aggregate views using simulated readings."
-              techStack={[
-                "Python",
-                "Django",
-                "React",
-                "TypeScript",
-                "MQTT",
-                "C++",
-              ]}
-              ghLink="https://github.com/celeste-strawberries/Mieruka"
+              icon={FiCpu}
+              category="Local AI · In progress"
+              title="White-hat"
+              description="A self-hosted local language-model service with tool use, persistent memory, and an optional Discord interface."
+              techStack={["Rust", "Axum", "SQLite", "LM Studio", "Python"]}
+              ghLink="https://github.com/celeste-strawberries/white-hat"
             />
           </Col>
 
           <Col md={4} className="project-card">
             <ProjectCard
               icon={FiVideo}
-              category="Video processing · Python"
+              category="Computer vision · Media"
               title="YT2PDF"
               description="Extracts representative frames from online videos and assembles them into presentation PDFs."
               techStack={["Python", "yt-dlp", "FFmpeg", "OpenCV", "ReportLab"]}
@@ -47,12 +40,12 @@ function Projects() {
 
           <Col md={4} className="project-card">
             <ProjectCard
-              icon={FiCpu}
-              category="Local AI · In progress"
-              title="White-hat"
-              description="An in-progress self-hosted local language-model service with tool use, persistent memory, and an optional Discord interface."
-              techStack={["Rust", "Axum", "SQLite", "LM Studio", "Python"]}
-              ghLink="https://github.com/celeste-strawberries/white-hat"
+              icon={FiZap}
+              category="Energy systems · IoT"
+              title="Mieruka"
+              description="A household energy-monitoring prototype that visualizes appliance consumption, highlights potential waste, and provides utility-level aggregate views using simulated readings."
+              techStack={["Python", "Django", "React", "TypeScript", "MQTT", "C++"]}
+              ghLink="https://github.com/celeste-strawberries/Mieruka"
             />
           </Col>
 
