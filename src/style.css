@@ -292,7 +292,7 @@ button:focus {
 }
 
 .home-profile-portrait {
-  max-width: 370px;
+  max-width: 300px;
   aspect-ratio: 4 / 5;
 }
 
@@ -302,7 +302,7 @@ button:focus {
 }
 
 .about-profile-portrait {
-  max-width: 350px;
+  max-width: 280px;
   aspect-ratio: 4 / 5;
   margin: 0 auto;
 }
@@ -354,7 +354,7 @@ button:focus {
     text-align: center;
   }
   .home-profile-portrait {
-    max-width: 290px;
+    max-width: 230px;
   }
 }
 

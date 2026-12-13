@@ -27,7 +27,7 @@ function About() {
               }}
             >
               <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-                My <strong className="purple">AI Engineering</strong> Focus
+                <strong className="purple">AI Engineering</strong> Profile
               </h1>
               <Aboutcard />
             </Col>

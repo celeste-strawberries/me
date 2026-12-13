@@ -83,7 +83,7 @@ function NavBar() {
                 target="_blank"
                 rel="noreferrer"
                 className="github-nav-link"
-                aria-label="Visit my GitHub profile"
+                aria-label="GitHub profile for Ahmed Ridha Lazhari"
               >
                 <AiFillGithub aria-hidden="true" /> GitHub
               </Button>

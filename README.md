@@ -2,7 +2,7 @@
 
 **AI Engineering Student · Aspiring AI Engineer**
 
-Third-year engineering student at ESPRIT (Class 3AI5, Tunisia), specializing in Artificial Intelligence. I build practical AI and software systems, from local language-model tooling to hardware-connected prototypes.
+Third-year Artificial Intelligence engineering student at ESPRIT (Class 3AI5, Tunisia), focused on turning AI techniques into practical, reliable applications. Current work explores local language models, computer vision, and the software systems that bring AI into use.
 
 - GitHub: [github.com/celeste-strawberries](https://github.com/celeste-strawberries)
 - Email: [ahmedridha.lazhari@esprit.tn](mailto:ahmedridha.lazhari@esprit.tn)

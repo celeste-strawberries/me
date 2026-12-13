@@ -7,15 +7,12 @@ function AboutCard() {
       <Card.Body>
         <blockquote className="blockquote mb-0">
           <p style={{ textAlign: "justify" }}>
-            Hi everyone! I’m <span className="purple">Ahmed Ridha Lazhari</span>{" "}
-            from <span className="purple">Tunisia</span>.
-            <br />
-            I’m a third-year engineering student in{" "}
+            Ahmed Ridha Lazhari is a third-year engineering student in{" "}
             <span className="purple">Artificial Intelligence</span> at{" "}
-            <span className="purple">ESPRIT</span>, class 3AI5.
+            <span className="purple">ESPRIT</span> in Tunisia (class 3AI5).
             <br />
-            My focus is applied AI engineering: integrating local language
-            models and computer-vision tools into practical software systems.
+            Applied AI focus: local language-model integration, computer
+            vision, and practical software systems.
             <br />
             <br />
             Languages: <span className="purple">English (B2)</span> and{" "}

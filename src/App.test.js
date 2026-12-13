@@ -8,7 +8,7 @@ test("shows the profile name and supplied portrait", () => {
   render(<App />);
 
   expect(
-    screen.getByRole("heading", { name: /^I\u2019m Ahmed Ridha Lazhari$/i })
+    screen.getByRole("heading", { name: "Ahmed Ridha Lazhari" })
   ).toBeInTheDocument();
   expect(
     screen.getByRole("img", { name: "Portrait of Ahmed Ridha Lazhari" })
