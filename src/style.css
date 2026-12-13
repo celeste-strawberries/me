@@ -291,8 +291,9 @@ button:focus {
   box-shadow: 0 8px 32px rgba(89, 4, 168, 0.28);
 }
 
-.home-profile-portrait {
-  max-width: 250px;
+.home-profile-column .home-profile-portrait {
+  width: 250px;
+  max-width: 100%;
   aspect-ratio: 4 / 5;
 }
 
@@ -301,8 +302,9 @@ button:focus {
   text-align: left;
 }
 
-.about-profile-portrait {
-  max-width: 230px;
+.about-img .about-profile-portrait {
+  width: 230px;
+  max-width: 100%;
   aspect-ratio: 4 / 5;
   margin: 0 auto;
 }
@@ -353,8 +355,8 @@ button:focus {
     padding: 24px 0;
     text-align: center;
   }
-  .home-profile-portrait {
-    max-width: 200px;
+  .home-profile-column .home-profile-portrait {
+    width: 200px;
   }
 }
 
