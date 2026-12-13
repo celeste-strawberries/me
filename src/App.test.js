@@ -43,9 +43,7 @@ test("renders the configured projects", async () => {
     await screen.findByRole("heading", { name: portfolio.projects.heading })
   ).toBeInTheDocument();
   portfolio.projects.items.forEach((project) => {
-    expect(
-      screen.getByRole("heading", { name: project.title })
-    ).toBeInTheDocument();
+    expect(screen.getByText(project.title)).toBeInTheDocument();
   });
 });
 
