@@ -1,17 +1,12 @@
 import React from "react";
 import Typewriter from "typewriter-effect";
+import portfolio from "../../data/portfolio.json";
 
 function Type() {
   return (
     <Typewriter
       options={{
-        strings: [
-          "AI Engineering Student",
-          "Aspiring AI Engineer",
-          "Applied AI Systems",
-          "Local Language Models",
-          "Computer Vision",
-        ],
+        strings: portfolio.profile.roleStrings,
         autoStart: true,
         loop: true,
         deleteSpeed: 50,

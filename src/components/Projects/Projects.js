@@ -3,62 +3,39 @@ import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
 import { FiCpu, FiSmartphone, FiVideo, FiZap } from "react-icons/fi";
+import portfolio from "../../data/portfolio.json";
+
+const projectIcons = {
+  cpu: FiCpu,
+  smartphone: FiSmartphone,
+  video: FiVideo,
+  zap: FiZap,
+};
+
+function getProjectIcon(iconName) {
+  const Icon = projectIcons[iconName];
+  if (!Icon) {
+    throw new Error(`Unknown project icon "${iconName}"`);
+  }
+  return Icon;
+}
 
 function Projects() {
   return (
     <Container fluid className="project-section">
       <Particle />
       <Container>
-        <h1 className="project-heading">
-          AI Engineering <strong className="purple">Projects</strong>
-        </h1>
-        <p style={{ color: "white" }}>
-          Applied AI work alongside supporting software, data, and systems projects.
-        </p>
+        <h1 className="project-heading">{portfolio.projects.heading}</h1>
+        <p style={{ color: "white" }}>{portfolio.projects.description}</p>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          <Col md={4} className="project-card">
-            <ProjectCard
-              icon={FiCpu}
-              category="Local AI · In progress"
-              title="White-hat"
-              description="A self-hosted local language-model service with tool use, persistent memory, and an optional Discord interface."
-              techStack={["Rust", "Axum", "SQLite", "LM Studio", "Python"]}
-              ghLink="https://github.com/celeste-strawberries/white-hat"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              icon={FiVideo}
-              category="Computer vision · Media"
-              title="YT2PDF"
-              description="Extracts representative frames from online videos and assembles them into presentation PDFs."
-              techStack={["Python", "yt-dlp", "FFmpeg", "OpenCV", "ReportLab"]}
-              ghLink="https://github.com/celeste-strawberries/YT2PDF"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              icon={FiZap}
-              category="Energy systems · IoT"
-              title="Mieruka"
-              description="A household energy-monitoring prototype that visualizes appliance consumption, highlights potential waste, and provides utility-level aggregate views using simulated readings."
-              techStack={["Python", "Django", "React", "TypeScript", "MQTT", "C++"]}
-              ghLink="https://github.com/celeste-strawberries/Mieruka"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              icon={FiSmartphone}
-              category="Android · Desktop control"
-              title="Kitty-PC"
-              description="An Android phone-to-PC controller with pointer, keyboard, gamepad controls, and optional screen streaming."
-              techStack={["Kotlin", "Jetpack Compose", "Python"]}
-              ghLink="https://github.com/celeste-strawberries/Kitty-PC"
-            />
-          </Col>
+          {portfolio.projects.items.map((project) => (
+            <Col md={4} className="project-card" key={project.title}>
+              <ProjectCard
+                {...project}
+                icon={getProjectIcon(project.icon)}
+              />
+            </Col>
+          ))}
         </Row>
       </Container>
     </Container>

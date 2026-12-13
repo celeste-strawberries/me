@@ -302,6 +302,14 @@ button:focus {
   text-align: left;
 }
 
+.cv-download-button {
+  margin-left: 3vw;
+}
+
+.cv-download-button:disabled {
+  cursor: wait;
+}
+
 .about-img .about-profile-portrait {
   width: 230px;
   max-width: 100%;
@@ -354,6 +362,10 @@ button:focus {
   .home-role {
     padding: 24px 0;
     text-align: center;
+  }
+  .cv-download-button {
+    display: block;
+    margin: 0 auto;
   }
   .home-profile-column .home-profile-portrait {
     width: 200px;

@@ -1,0 +1,309 @@
+{
+  "site": {
+    "language": "en",
+    "title": "Ahmed Ridha Lazhari | Portfolio",
+    "description": "Ahmed Ridha Lazhari is an AI engineering student at ESPRIT, building practical AI and software systems.",
+    "url": "https://celeste-strawberries.github.io/me/",
+    "previewImage": "favicon.png",
+    "themeColor": "#000000",
+    "backgroundColor": "#ffffff",
+    "manifestDisplay": "standalone",
+    "openGraphType": "website",
+    "twitterCard": "summary_large_image"
+  },
+  "profile": {
+    "name": "Ahmed Ridha Lazhari",
+    "initials": "ARL",
+    "headline": "Building Practical AI Systems",
+    "portrait": "me.png",
+    "portraitAlt": "Portrait of Ahmed Ridha Lazhari",
+    "email": "ahmedridha.lazhari@esprit.tn",
+    "githubUsername": "celeste-strawberries",
+    "githubUrl": "https://github.com/celeste-strawberries",
+    "roleStrings": [
+      "AI Engineering Student",
+      "Aspiring AI Engineer",
+      "Applied AI Systems",
+      "Local Language Models",
+      "Computer Vision"
+    ],
+    "education": {
+      "institution": "ESPRIT",
+      "program": "Artificial Intelligence Engineering",
+      "year": "Third-year",
+      "class": "3AI5",
+      "location": "Tunisia"
+    },
+    "summary": "Third-year Artificial Intelligence engineering student at ESPRIT in Tunisia, focused on turning AI techniques into practical, reliable applications. Current work explores local language models, computer vision, and the software systems that bring AI into use.",
+    "languages": [
+      {
+        "name": "English",
+        "level": "B2"
+      },
+      {
+        "name": "French",
+        "level": "B2"
+      }
+    ],
+    "hackathons": [
+      "KIZUNA 2026",
+      "C++ SPARK 2025",
+      "The Youth Speak Hackathon, organized by AIESEC Tunisia"
+    ]
+  },
+  "navigation": {
+    "items": [
+      {
+        "label": "Home",
+        "path": "/",
+        "icon": "home"
+      },
+      {
+        "label": "About",
+        "path": "/about",
+        "icon": "about"
+      },
+      {
+        "label": "Projects",
+        "path": "/project",
+        "icon": "projects"
+      }
+    ],
+    "toggleLabel": "Toggle navigation",
+    "githubLabel": "GitHub",
+    "githubAriaLabel": "GitHub profile for Ahmed Ridha Lazhari"
+  },
+  "home": {
+    "connectionHeading": "Connect",
+    "connectionDescription": "Explore the work and get in touch by email."
+  },
+  "introduction": {
+    "heading": "Practical AI Engineering",
+    "paragraphs": [
+      "Ahmed Ridha Lazhari is a third-year Artificial Intelligence engineering student at ESPRIT in Tunisia, focused on turning AI techniques into practical, reliable applications.",
+      "Current work explores local language models, computer vision, and model integration.",
+      "Software foundations in data workflows, APIs, and application development help move these ideas into useful tools.",
+      "Core tools include Python, Rust, C++, and ONNX Runtime, alongside the web and data technologies needed to deliver complete AI applications."
+    ]
+  },
+  "about": {
+    "heading": "AI Engineering Profile",
+    "biography": [
+      "Ahmed Ridha Lazhari is a third-year engineering student in Artificial Intelligence at ESPRIT in Tunisia (Class 3AI5).",
+      "Applied AI focus: local language-model integration, computer vision, and practical software systems."
+    ],
+    "languagesLabel": "Languages",
+    "contactLabel": "Contact by email",
+    "skillsHeading": "Skills & Technologies",
+    "toolsHeading": "Tools & Platforms"
+  },
+  "skills": {
+    "groups": [
+      {
+        "title": "AI engineering & computer vision",
+        "skills": [
+          "Local language models",
+          "ONNX Runtime",
+          "Machine learning",
+          "Computer vision",
+          "OpenCV",
+          "NumPy",
+          "pandas",
+          "FFmpeg",
+          "yt-dlp",
+          "ReportLab",
+          "discord.py"
+        ]
+      },
+      {
+        "title": "Languages",
+        "skills": [
+          "Python",
+          "Rust",
+          "TypeScript",
+          "JavaScript",
+          "Kotlin",
+          "Java",
+          "C++",
+          "PHP",
+          "SQL",
+          "PowerShell",
+          "GDScript",
+          "DAX"
+        ]
+      },
+      {
+        "title": "Backend & APIs",
+        "skills": [
+          "Django",
+          "Flask",
+          "Axum",
+          "Tokio",
+          "Node.js",
+          "WebSockets",
+          "OpenAPI",
+          "Reqwest",
+          "HTTPX"
+        ]
+      },
+      {
+        "title": "Frontend & desktop",
+        "skills": [
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Electron",
+          "PixiJS",
+          "Jetpack Compose",
+          "AndroidX",
+          "Material Components",
+          "Qt 6",
+          "JavaFX",
+          "Bootstrap 5",
+          "Textual",
+          "Rich"
+        ]
+      },
+      {
+        "title": "Data & databases",
+        "skills": [
+          "SQLite",
+          "SQLx",
+          "MySQL/MariaDB",
+          "SQL Server",
+          "Turso",
+          "SQLAlchemy",
+          "pyodbc",
+          "SSIS",
+          "Power BI",
+          "pandas",
+          "NumPy"
+        ]
+      },
+      {
+        "title": "IoT & automation",
+        "skills": [
+          "MQTT",
+          "Embedded C++/Python",
+          "Selenium",
+          "Playwright",
+          "pynput",
+          "mss",
+          "vgamepad"
+        ]
+      },
+      {
+        "title": "Game & multimedia",
+        "skills": [
+          "Godot 4",
+          "SDL2",
+          "SDL2_mixer"
+        ]
+      }
+    ]
+  },
+  "tools": [
+    "Git/GitHub",
+    "Docker",
+    "CMake",
+    "Gradle",
+    "Hatch",
+    "JBang",
+    "Visual Studio",
+    "electron-builder",
+    "Vercel"
+  ],
+  "projects": {
+    "heading": "AI Engineering Projects",
+    "description": "Applied AI work alongside supporting software, data, and systems projects.",
+    "githubButtonLabel": "View on GitHub",
+    "technologiesLabel": "technologies",
+    "items": [
+      {
+        "icon": "cpu",
+        "category": "Local AI · In progress",
+        "title": "White-hat",
+        "description": "A self-hosted local language-model service with tool use, persistent memory, and an optional Discord interface.",
+        "techStack": [
+          "Rust",
+          "Axum",
+          "SQLite",
+          "LM Studio",
+          "Python"
+        ],
+        "githubUrl": "https://github.com/celeste-strawberries/white-hat"
+      },
+      {
+        "icon": "video",
+        "category": "Computer vision · Media",
+        "title": "YT2PDF",
+        "description": "Extracts representative frames from online videos and assembles them into presentation PDFs.",
+        "techStack": [
+          "Python",
+          "yt-dlp",
+          "FFmpeg",
+          "OpenCV",
+          "ReportLab"
+        ],
+        "githubUrl": "https://github.com/celeste-strawberries/YT2PDF"
+      },
+      {
+        "icon": "zap",
+        "category": "Energy systems · IoT",
+        "title": "Mieruka",
+        "description": "A household energy-monitoring prototype that visualizes appliance consumption, highlights potential waste, and provides utility-level aggregate views using simulated readings.",
+        "techStack": [
+          "Python",
+          "Django",
+          "React",
+          "TypeScript",
+          "MQTT",
+          "C++"
+        ],
+        "githubUrl": "https://github.com/celeste-strawberries/Mieruka"
+      },
+      {
+        "icon": "smartphone",
+        "category": "Android · Desktop control",
+        "title": "Kitty-PC",
+        "description": "An Android phone-to-PC controller with pointer, keyboard, gamepad controls, and optional screen streaming.",
+        "techStack": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Python"
+        ],
+        "githubUrl": "https://github.com/celeste-strawberries/Kitty-PC"
+      }
+    ]
+  },
+  "contributions": {
+    "headingPrefix": "GitHub",
+    "headingSuffix": "Contributions"
+  },
+  "cv": {
+    "filename": "Ahmed-Ridha-Lazhari-CV.pdf",
+    "buttonLabel": "Download CV",
+    "generatingLabel": "Preparing CV",
+    "downloadError": "The CV could not be generated. Please try again.",
+    "studentLabel": "Student",
+    "academicYearLabel": "year",
+    "classLabel": "Class",
+    "technologiesLabel": "Technologies",
+    "toolsLabel": "Tools",
+    "contactSeparator": " | ",
+    "sectionHeadings": {
+      "profile": "Profile",
+      "education": "Education",
+      "projects": "Selected Projects",
+      "skills": "Technical Skills",
+      "languages": "Languages",
+      "hackathons": "Hackathons"
+    }
+  },
+  "footer": {
+    "credit": "Designed and Developed by",
+    "copyrightLabel": "Copyright",
+    "copyrightSymbol": "©",
+    "socialLabel": "Contact and profile links"
+  }
+}

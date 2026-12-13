@@ -1,26 +1,29 @@
 import React from "react";
 import Card from "react-bootstrap/Card";
+import portfolio from "../../data/portfolio.json";
 
 function AboutCard() {
   return (
     <Card className="quote-card-view">
       <Card.Body>
         <blockquote className="blockquote mb-0">
-          <p style={{ textAlign: "justify" }}>
-            Ahmed Ridha Lazhari is a third-year engineering student in{" "}
-            <span className="purple">Artificial Intelligence</span> at{" "}
-            <span className="purple">ESPRIT</span> in Tunisia (class 3AI5).
-            <br />
-            Applied AI focus: local language-model integration, computer
-            vision, and practical software systems.
-            <br />
-            <br />
-            Languages: <span className="purple">English (B2)</span> and{" "}
-            <span className="purple">French (B2)</span>.
+          {portfolio.about.biography.map((paragraph) => (
+            <p key={paragraph} style={{ textAlign: "justify" }}>
+              {paragraph}
+            </p>
+          ))}
+          <p>
+            {portfolio.about.languagesLabel}:{" "}
+            {portfolio.profile.languages
+              .map((language) => `${language.name} (${language.level})`)
+              .join(" · ")}
           </p>
           <p className="about-contact">
-            <a href="mailto:ahmedridha.lazhari@esprit.tn">
-              ahmedridha.lazhari@esprit.tn
+            <a
+              href={`mailto:${portfolio.profile.email}`}
+              aria-label={portfolio.about.contactLabel}
+            >
+              {portfolio.profile.email}
             </a>
           </p>
         </blockquote>

@@ -4,8 +4,8 @@ import Particle from "../Particle";
 import Github from "./Github";
 import Techstack from "./Techstack";
 import Aboutcard from "./AboutCard";
-import profilePhoto from "../../Assets/me.png";
 import Toolstack from "./Toolstack";
+import portfolio from "../../data/portfolio.json";
 
 function About() {
   return (
@@ -27,7 +27,7 @@ function About() {
               }}
             >
               <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-                <strong className="purple">AI Engineering</strong> Profile
+                {portfolio.about.heading}
               </h1>
               <Aboutcard />
             </Col>
@@ -36,20 +36,20 @@ function About() {
               className="about-img"
             >
               <img
-                src={profilePhoto}
-                alt="Portrait of Ahmed Ridha Lazhari"
+                src={portfolio.profile.portrait}
+                alt={portfolio.profile.portraitAlt}
                 className="img-fluid profile-portrait about-profile-portrait"
               />
             </Col>
           </Row>
           <h1 className="project-heading">
-            <strong className="purple">Skills</strong> & Technologies
+            {portfolio.about.skillsHeading}
           </h1>
 
           <Techstack />
 
           <h1 className="project-heading">
-            <strong className="purple">Tools</strong> & Platforms
+            {portfolio.about.toolsHeading}
           </h1>
           <Toolstack />
 

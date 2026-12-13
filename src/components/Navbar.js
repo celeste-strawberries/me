@@ -10,6 +10,13 @@ import {
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
 } from "react-icons/ai";
+import portfolio from "../data/portfolio.json";
+
+const navigationIcons = {
+  home: AiOutlineHome,
+  about: AiOutlineUser,
+  projects: AiOutlineFundProjectionScreen,
+};
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
@@ -34,10 +41,11 @@ function NavBar() {
     >
       <Container>
         <Navbar.Brand as={Link} to="/" className="d-flex">
-          Ahmed Ridha Lazhari
+          {portfolio.profile.name}
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
+          aria-label={portfolio.navigation.toggleLabel}
           onClick={() => {
             updateExpanded(expand ? false : "expanded");
           }}
@@ -48,44 +56,32 @@ function NavBar() {
         </Navbar.Toggle>
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="ms-auto" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                Projects
-              </Nav.Link>
-            </Nav.Item>
+            {portfolio.navigation.items.map((item) => {
+              const Icon = navigationIcons[item.icon];
+              return (
+                <Nav.Item key={item.path}>
+                  <Nav.Link
+                    as={Link}
+                    to={item.path}
+                    onClick={() => updateExpanded(false)}
+                  >
+                    <Icon aria-hidden="true" style={{ marginBottom: "2px" }} />{" "}
+                    {item.label}
+                  </Nav.Link>
+                </Nav.Item>
+              );
+            })}
 
             <Nav.Item className="github-nav-item">
               <Button
-                href="https://github.com/celeste-strawberries"
+                href={portfolio.profile.githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="github-nav-link"
-                aria-label="GitHub profile for Ahmed Ridha Lazhari"
+                aria-label={portfolio.navigation.githubAriaLabel}
               >
-                <AiFillGithub aria-hidden="true" /> GitHub
+                <AiFillGithub aria-hidden="true" />{" "}
+                {portfolio.navigation.githubLabel}
               </Button>
             </Nav.Item>
           </Nav>

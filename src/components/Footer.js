@@ -4,6 +4,7 @@ import {
   AiFillGithub,
   AiOutlineMail,
 } from "react-icons/ai";
+import portfolio from "../data/portfolio.json";
 
 function Footer() {
   const year = new Date().getFullYear();
@@ -11,31 +12,38 @@ function Footer() {
     <Container fluid className="footer">
       <Row>
         <Col md="4" className="footer-copywright">
-          <h3>Designed and Developed by Ahmed Ridha Lazhari</h3>
+          <h3>
+            {portfolio.footer.credit} {portfolio.profile.name}
+          </h3>
         </Col>
         <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} ARL</h3>
+          <h3>
+            {portfolio.footer.copyrightLabel} {portfolio.footer.copyrightSymbol}{" "}
+            {year} {portfolio.profile.initials}
+          </h3>
         </Col>
         <Col md="4" className="footer-body">
-          <ul className="footer-icons">
+          <ul className="footer-icons" aria-label={portfolio.footer.socialLabel}>
             <li className="social-icons">
               <a
-                href="https://github.com/celeste-strawberries"
+                href={portfolio.profile.githubUrl}
                 style={{ color: "white" }}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={portfolio.navigation.githubAriaLabel}
               >
-                <AiFillGithub />
+                <AiFillGithub aria-hidden="true" />
               </a>
             </li>
             <li className="social-icons">
               <a
-                href="mailto:ahmedridha.lazhari@esprit.tn"
+                href={`mailto:${portfolio.profile.email}`}
                 style={{ color: "white" }}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={portfolio.profile.email}
               >
-                <AiOutlineMail />
+                <AiOutlineMail aria-hidden="true" />
               </a>
             </li>
           </ul>
