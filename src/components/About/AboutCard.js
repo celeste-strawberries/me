@@ -1,6 +1,5 @@
 import React from "react";
 import Card from "react-bootstrap/Card";
-import { ImPointRight } from "react-icons/im";
 
 function AboutCard() {
   return (
@@ -19,26 +18,14 @@ function AboutCard() {
             tooling to hardware-connected prototypes.
             <br />
             <br />
-            Outside of coding, I love engaging in activities that keep me
-            creative and inspired:
+            Languages: <span className="purple">English (B2)</span> and{" "}
+            <span className="purple">French (B2)</span>.
           </p>
-
-          <ul>
-            <li className="about-activity">
-              <ImPointRight /> Building AI and software projects
-            </li>
-            <li className="about-activity">
-              <ImPointRight /> Exploring local language models
-            </li>
-            <li className="about-activity">
-              <ImPointRight /> Working on IoT and hardware prototypes
-            </li>
-          </ul>
-
-          <p style={{ color: "rgb(155 126 172)" }}>
-            "Build useful systems, learn continuously, and make a difference."{" "}
+          <p className="about-contact">
+            <a href="mailto:ahmedridha.lazhari@esprit.tn">
+              ahmedridha.lazhari@esprit.tn
+            </a>
           </p>
-          <footer className="blockquote-footer">Ahmed Ridha</footer>
         </blockquote>
       </Card.Body>
     </Card>

@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Run tests
+        run: npm test -- --watchAll=false
       - name: Build portfolio
         run: npm run build
       - name: Upload Pages artifact

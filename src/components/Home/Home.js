@@ -1,13 +1,10 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import profilePic from "../../Assets/pic.png";
+import profilePic from "../../Assets/me.png";
 import Particle from "../Particle";
 import Home2 from "./Home2";
 import Type from "./Type";
-import {
-  AiFillGithub,
-  AiOutlineMail,
-} from "react-icons/ai";
+import { AiFillGithub, AiOutlineMail } from "react-icons/ai";
 
 function Home() {
   return (
@@ -29,22 +26,16 @@ function Home() {
                 <strong className="main-name"> AHMED RIDHA LAZHARI</strong>
               </h1>
 
-              <div style={{ padding: 50, textAlign: "left" }}>
+              <div className="home-role">
                 <Type />
               </div>
             </Col>
 
-            <Col md={5} style={{ paddingBottom: 20 }}>
+            <Col md={5} className="home-profile-column">
               <img
                 src={profilePic}
-                alt="home pic"
-                className="img-fluid"
-                style={{
-                  maxHeight: "450px",
-                  width: "auto",
-                  borderRadius: "24px",
-                  objectFit: "cover",
-                }}
+                alt="Portrait of Ahmed Ridha Lazhari"
+                className="img-fluid profile-portrait home-profile-portrait"
               />
             </Col>
           </Row>

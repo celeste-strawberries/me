@@ -4,7 +4,7 @@ import Particle from "../Particle";
 import Github from "./Github";
 import Techstack from "./Techstack";
 import Aboutcard from "./AboutCard";
-import laptopImg from "../../Assets/about.png";
+import profilePhoto from "../../Assets/me.png";
 import Toolstack from "./Toolstack";
 
 function About() {
@@ -14,7 +14,10 @@ function About() {
       <Particle />
       <Container fluid className="about-section">
         <Container>
-          <Row style={{ justifyContent: "center", padding: "10px" }}>
+          <Row
+            className="align-items-center"
+            style={{ justifyContent: "center", padding: "10px" }}
+          >
             <Col
               md={7}
               style={{
@@ -30,20 +33,23 @@ function About() {
             </Col>
             <Col
               md={5}
-              style={{ paddingTop: "120px", paddingBottom: "50px" }}
               className="about-img"
             >
-              <img src={laptopImg} alt="about" className="img-fluid" />
+              <img
+                src={profilePhoto}
+                alt="Portrait of Ahmed Ridha Lazhari"
+                className="img-fluid profile-portrait about-profile-portrait"
+              />
             </Col>
           </Row>
           <h1 className="project-heading">
-            Professional <strong className="purple">Skillset </strong>
+            <strong className="purple">Skills</strong> & Technologies
           </h1>
 
           <Techstack />
 
           <h1 className="project-heading">
-            <strong className="purple">Tools</strong> I use
+            <strong className="purple">Tools</strong> & Platforms
           </h1>
           <Toolstack />
 

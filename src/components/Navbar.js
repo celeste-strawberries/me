@@ -4,9 +4,8 @@ import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
-import { CgGitFork } from "react-icons/cg";
 import {
-  AiFillStar,
+  AiFillGithub,
   AiOutlineHome,
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
@@ -78,14 +77,15 @@ function NavBar() {
               </Nav.Link>
             </Nav.Item>
 
-            <Nav.Item className="fork-btn">
+            <Nav.Item className="github-nav-item">
               <Button
                 href="https://github.com/celeste-strawberries"
                 target="_blank"
-                className="fork-btn-inner"
+                rel="noreferrer"
+                className="github-nav-link"
+                aria-label="Visit my GitHub profile"
               >
-                <CgGitFork style={{ fontSize: "1.2em" }} />{" "}
-                <AiFillStar style={{ fontSize: "1.1em" }} />
+                <AiFillGithub aria-hidden="true" /> GitHub
               </Button>
             </Nav.Item>
           </Nav>

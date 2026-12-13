@@ -262,7 +262,6 @@ button:focus {
 .home-section {
   position: relative;
   z-index: -1;
-  /* background-image: var(--image-gradient), url(./Assets/home-bg.jpg); */
   background-position: top center;
   background-repeat: no-repeat;
   padding-bottom: 30px !important;
@@ -275,14 +274,47 @@ button:focus {
   text-align: left;
 }
 
+.home-profile-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 20px;
+}
+
+.profile-portrait {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  border: 4px solid rgba(200, 137, 230, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(89, 4, 168, 0.28);
+}
+
+.home-profile-portrait {
+  max-width: 370px;
+  aspect-ratio: 4 / 5;
+}
+
+.home-role {
+  padding: 40px 50px;
+  text-align: left;
+}
+
+.about-profile-portrait {
+  max-width: 350px;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+}
+
 .heading {
-  font-size: 2.4em !important;
-  padding-left: 50px !important;
+  font-size: clamp(1.8rem, 3vw, 2.4rem) !important;
+  padding-left: 3vw !important;
 }
 
 .heading-name {
-  font-size: 2.5em !important;
-  padding-left: 45px !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem) !important;
+  padding-left: 2.7vw !important;
 }
 
 .main-name {
@@ -301,24 +333,28 @@ button:focus {
 
 @media (max-width: 767px) {
   .Typewriter__wrapper {
-    font-size: 1.4em !important;
+    font-size: 1.3em !important;
     font-weight: 500 !important;
-    position: absolute !important;
+    position: static !important;
   }
   .Typewriter__cursor {
     display: none !important;
   }
-}
-
-.myAvtar {
-  justify-content: center !important;
-  padding-top: 9em !important;
-}
-
-@media (max-width: 767px) {
-  .myAvtar {
-    padding-top: 2em !important;
-    padding-bottom: 2em !important;
+  .home-header {
+    padding-top: 25px !important;
+    text-align: center;
+  }
+  .heading,
+  .heading-name {
+    padding-left: 0 !important;
+    text-align: center;
+  }
+  .home-role {
+    padding: 24px 0;
+    text-align: center;
+  }
+  .home-profile-portrait {
+    max-width: 290px;
   }
 }
 
@@ -330,13 +366,15 @@ button:focus {
 
 .home-about-description {
   color: white !important;
-  padding-top: 100px !important;
+  padding-top: 35px !important;
   padding-bottom: 20px !important;
   text-align: center;
 }
 
 .home-about-body {
-  padding-top: 50px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 28px;
   font-size: 1.2em !important;
   text-align: left;
 }
@@ -457,10 +495,7 @@ button:focus {
 }
 
 .project-card {
-  padding-top: 50px !important;
-  padding-bottom: 50px !important;
-  padding-left: 25px !important;
-  padding-right: 25px !important;
+  padding: 22px 16px !important;
   height: auto !important;
 }
 
@@ -468,14 +503,85 @@ button:focus {
   box-shadow: 0 4px 5px 3px rgba(119, 53, 136, 0.459) !important;
   color: white !important;
   background-color: transparent !important;
-  opacity: 0.9 !important;
-  transition: all 0.5s ease 0s !important;
+  border: 1px solid rgba(200, 137, 230, 0.35) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
   height: 100% !important;
 }
 .project-card-view:hover {
-  transform: scale(1.02) !important;
-  overflow: hidden !important;
+  transform: translateY(-4px) !important;
   box-shadow: 0 4px 4px 5px rgba(129, 72, 144, 0.561) !important;
+}
+
+.project-card-view .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+.project-card-visual {
+  display: flex;
+  width: 100%;
+  min-height: 135px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(200, 137, 230, 0.24);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(91, 33, 182, 0.28), rgba(15, 23, 42, 0.72));
+}
+
+.project-card-icon {
+  flex: 0 0 auto;
+  color: #d7a5ff;
+  font-size: 3.5rem;
+}
+
+.project-card-visual span {
+  color: #dec8f1;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.project-card-view .card-title {
+  color: white;
+  font-size: 1.4rem;
+}
+
+.project-card-view .card-text {
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.6;
+  text-align: left;
+}
+
+.project-tech-stack,
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tech-stack {
+  margin: 0 0 1.25rem;
+}
+
+.project-tech-stack li,
+.skill-tags li {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(200, 137, 230, 0.32);
+  border-radius: 999px;
+  background: rgba(113, 55, 152, 0.18);
+  color: #ead9f5;
+  font-size: 0.82rem;
+}
+
+.project-card-view .btn {
+  margin-top: auto;
 }
 
 .blog-card {
@@ -555,48 +661,31 @@ button:focus {
   color: white !important;
 }
 
-.tech-icons {
-  display: flex !important;
-  align-self: center !important;
-  justify-content: center !important;
-  font-size: 1rem !important;
-  margin: 15px !important;
-  padding: 10px 20px !important;
-  opacity: 0.93 !important;
-  outline: 1.7px solid rgba(200, 137, 230, 0.637) !important;
-  vertical-align: middle !important;
-  text-align: center !important;
-  border-radius: 24px !important;
-  box-shadow: 4px 5px 4px 3px rgba(89, 4, 168, 0.137) !important;
-  overflow: hidden !important;
-  transition: all 0.4s ease 0s !important;
-  width: fit-content !important;
-  cursor: pointer !important;
-  transition: outline-color 0.3s, outline-width 0.3s, transform 0.3s;
-  color: white;
+.skill-groups {
+  justify-content: center;
+  padding-bottom: 2.5rem;
 }
 
-.tech-icons-text {
-  display: flex;
-  align-items: center;
-  margin-left: 10px;
-  color: white;
+.skill-group-column {
+  margin-bottom: 1rem;
 }
 
-@media (max-width: 767px) {
-  .tech-icons {
-    margin: 10px !important;
-  }
+.skill-group {
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid rgba(200, 137, 230, 0.3);
+  border-radius: 14px;
+  background: rgba(26, 15, 42, 0.48);
 }
 
-.tech-icons:hover {
-  transform: scale(1.05) !important;
-  overflow: hidden !important;
-  outline: 2.2px solid rgba(197, 115, 230, 0.883) !important;
+.skill-group h2 {
+  margin-bottom: 1rem;
+  color: #d7a5ff;
+  font-size: 1.15rem;
 }
-.tech-icon-images {
-  height: 1.6rem;
-  line-height: 1.6 !important;
+
+.tool-tags {
+  justify-content: center;
 }
 
 .quote-card-view {
@@ -605,27 +694,19 @@ button:focus {
   background-color: transparent !important;
 }
 
-.about-activity {
-  list-style: none !important;
-  text-align: left !important;
-  padding-left: 1px !important;
+.about-contact a {
+  color: #d7a5ff;
+  text-decoration: none;
+}
+
+.about-contact a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 767px) {
   .about-img {
-    padding-top: 0 !important;
+    padding: 1rem 2rem 2rem;
   }
-}
-/* --------- */
-/* Resume */
-/* --------- */
-
-.resume-section {
-  position: relative !important;
-  padding-top: 110px !important;
-  padding-bottom: 30px !important;
-  background-image: var(--section-background-color) !important;
-  color: white !important;
 }
 
 .resume {
@@ -738,24 +819,24 @@ button:focus {
   }
 }
 
-.fork-btn {
+.github-nav-item {
   font-size: 1.1em !important;
   padding-top: 10px !important;
 }
 
-.fork-btn-inner {
+.github-nav-link {
   line-height: 1.4em !important;
   background-color: #934cce5e !important;
-  padding: 0.25rem 1.1rem !important;
+  padding: 0.25rem 0.85rem !important;
   vertical-align: middle !important;
   text-align: center !important;
 }
 
-.fork-btn-inner:hover {
+.github-nav-link:hover {
   transform: translateY(-2px) !important;
   background-color: #a24dd386 !important;
   border-color: #a24dd386 !important;
 }
-.fork-btn-inner::after {
+.github-nav-link::after {
   display: none !important;
 }

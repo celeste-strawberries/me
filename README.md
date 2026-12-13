@@ -6,6 +6,7 @@ Third-year engineering student at ESPRIT (Class 3AI5, Tunisia), specializing in 
 
 - GitHub: [github.com/celeste-strawberries](https://github.com/celeste-strawberries)
 - Email: [ahmedridha.lazhari@esprit.tn](mailto:ahmedridha.lazhari@esprit.tn)
+- Portfolio: [celeste-strawberries.github.io/me](https://celeste-strawberries.github.io/me/)
 
 ---
 
