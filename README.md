@@ -1,24 +1,27 @@
 # Ahmed Ridha Lazhari Portfolio
 
-The portfolio is published with GitHub Pages.
+Static, JSON-driven portfolio published with GitHub Pages. The site source is
+in [`site/`](./site), and the build creates a ready-to-publish `build/` folder.
 
 ## Updating portfolio content
 
-Visitor-facing copy and structured content are centralized in
-[`src/data/portfolio.json`](./src/data/portfolio.json). This includes profile
-details, navigation, page headings, skills, tools, projects, links, and CV
-labels. Add or remove a project by editing the `projects.items` array; project
-entries use `icon`, `category`, `title`, `description`, `techStack`, and
-`githubUrl`. The portrait filename is configured in `profile.portrait` and
-must exist in `public/`. Icons support `cpu`, `smartphone`, `video`, and `zap`.
+Edit [`site/content.json`](./site/content.json) to update profile information,
+projects, education, skills, focus areas, contact links, and visitor-facing
+copy. Add or remove project entries in `work.cases`. Project artwork is
+created from the gradient values in the JSON; no unrelated project images are
+used.
 
-The CV is generated in the browser when the download button is selected. It
-uses the same JSON data as the site, so updated profile details, skills, and
-projects appear in the next downloaded PDF without maintaining a separate CV
-file. Search metadata and the production app manifest are also populated from
-the JSON during the build. The CV generation code is in
-[`src/utils/generateCv.js`](./src/utils/generateCv.js).
+The CV is generated from that same JSON whenever the site is built. Update its
+sections and labels in the `cv` object; there is no separate PDF to maintain.
 
-## Checks
+## Build and test
 
-Run `npm test -- --watchAll=false` and `npm run build` before publishing.
+```sh
+npm ci
+npm test
+npm run build
+```
+
+The GitHub Actions workflow runs the tests and publishes `build/` to GitHub
+Pages on pushes to `master`. For local browser preview, serve the generated
+`build/` directory with any static HTTP server.

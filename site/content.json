@@ -1,0 +1,409 @@
+{
+  "site": {
+    "name": "Ahmed Ridha Lazhari",
+    "titleSuffix": "AI Engineering",
+    "language": "en",
+    "navAriaLabel": "Main navigation",
+    "loadingLabel": "Loading portfolio...",
+    "description": "AI engineering student at ESPRIT building practical systems around local language models, computer vision, and software integration.",
+    "url": "https://celeste-strawberries.github.io/me/",
+    "brandLabel": "Return to home",
+    "nav": [
+      { "route": "home", "label": "Home" },
+      { "route": "work", "label": "Projects" },
+      { "route": "experience", "label": "Education" },
+      { "route": "skills", "label": "Skills" },
+      { "route": "frames", "label": "Focus areas" },
+      { "route": "contact", "label": "Contact" }
+    ],
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeAriaPrefix": "Switch to",
+    "themeAriaSuffix": "theme",
+    "footer": {
+      "icon": "lighthouse",
+      "tagline": "AI engineering · projects, systems and applied learning",
+      "rewindLabel": "Back to top",
+      "rewindIcon": "rewind"
+    },
+    "loadError": "Portfolio content could not be loaded. Check that content.json is published beside this page."
+  },
+  "profile": {
+    "name": "Ahmed Ridha Lazhari",
+    "email": "ahmedridha.lazhari@esprit.tn",
+    "githubUrl": "https://github.com/celeste-strawberries",
+    "summary": "Third-year Artificial Intelligence engineering student at ESPRIT in Tunisia, focused on turning AI techniques into practical, reliable applications. Current work explores local language models, computer vision, and the software systems that bring AI into use.",
+    "portrait": {
+      "src": "assets/portrait.png",
+      "alt": "Portrait of Ahmed Ridha Lazhari",
+      "caption": "Practical AI, built with purpose",
+      "art": "linear-gradient(170deg,#2a3f47 0%,#6d6a52 42%,#d59a52 78%,#3a2a23 100%)"
+    },
+    "education": {
+      "institution": "ESPRIT",
+      "program": "Artificial Intelligence Engineering",
+      "year": "Third-year",
+      "class": "3AI5",
+      "location": "Tunisia"
+    },
+    "languages": [
+      { "name": "English", "level": "B2" },
+      { "name": "French", "level": "B2" }
+    ],
+    "hackathons": [
+      { "name": "KIZUNA 2026", "when": "2026", "organizer": "Hackathon" },
+      { "name": "C++ SPARK 2025", "when": "2025", "organizer": "Hackathon" },
+      {
+        "name": "The Youth Speak Hackathon",
+        "when": "Participation",
+        "organizer": "AIESEC Tunisia"
+      }
+    ]
+  },
+  "home": {
+    "kicker": "Applied AI engineering",
+    "kickerIcon": "butterfly",
+    "role": {
+      "before": "Building",
+      "highlight": "practical AI systems",
+      "after": "through local language models, computer vision, and thoughtful software integration."
+    },
+    "buttons": [
+      { "label": "Explore projects", "href": "#work", "icon": "camera", "solid": true },
+      {
+        "label": "Download CV",
+        "cv": true,
+        "icon": "polaroid"
+      },
+      { "label": "Get in touch", "href": "#contact", "icon": "bubble" }
+    ],
+    "note": "Applied AI ideas become useful when models, data, and software work together.",
+    "about": {
+      "kicker": "Profile",
+      "kickerIcon": "eye",
+      "title": "AI engineering with a systems mindset.",
+      "paragraphs": [
+        "Ahmed Ridha Lazhari is a third-year Artificial Intelligence engineering student at ESPRIT in Tunisia, focused on practical applications of machine learning, local language models, and computer vision.",
+        "Project work brings together model integration, data workflows, APIs, and software systems to turn technical ideas into useful tools."
+      ],
+      "stats": [
+        { "value": "4", "label": "Featured projects" },
+        { "value": "3AI5", "label": "AI engineering class" },
+        { "value": "B2", "label": "English and French" }
+      ]
+    },
+    "principles": {
+      "title": "Engineering focus:",
+      "items": [
+        "Local language-model workflows",
+        "Computer vision and practical data tooling",
+        "Reliable integration around applied AI"
+      ]
+    }
+  },
+  "work": {
+    "kicker": "Selected projects",
+    "kickerIcon": "polaroid",
+    "title": "Project case files",
+    "lede": "Explore practical AI, computer-vision, energy-monitoring, and connected-device projects.",
+    "labels": {
+      "problem": "Project goal",
+      "approach": "What it does",
+      "result": "Current outcome",
+      "stack": "Technologies",
+      "different": "Next step",
+      "open": "Open",
+      "detailSuffix": "project details",
+      "github": "View source on GitHub",
+      "close": "Close project details"
+    },
+    "cases": [
+      {
+        "id": "white-hat",
+        "cardTitle": "Local AI",
+        "icon": "key",
+        "art": "linear-gradient(150deg,#1f3a40,#5aa7a0 55%,#e6c58a)",
+        "title": "White-hat",
+        "summary": "A self-hosted local language-model service with tool use and persistent memory.",
+        "tags": ["Local LLM", "Rust", "Axum", "SQLite"],
+        "stamp": "In progress",
+        "sub": "Local language models, tool use, persistent memory, and an optional Discord interface.",
+        "problem": "Provide a self-hosted service for working with local language models.",
+        "approach": [
+          "Connects to locally hosted language models.",
+          "Supports tool use and persistent memory.",
+          "Includes an optional Discord interface."
+        ],
+        "result": "An in-progress local AI service built around self-hosted model access.",
+        "stack": "Rust, Axum, SQLite, LM Studio, Python",
+        "different": "",
+        "githubUrl": "https://github.com/celeste-strawberries/white-hat"
+      },
+      {
+        "id": "yt2pdf",
+        "cardTitle": "Computer vision",
+        "icon": "camera",
+        "art": "linear-gradient(200deg,#3b2a24,#b0553c 50%,#f0b766)",
+        "title": "YT2PDF",
+        "summary": "Extracts representative frames from online videos and assembles them into presentation PDFs.",
+        "tags": ["Python", "OpenCV", "FFmpeg"],
+        "stamp": "Project",
+        "sub": "A video-to-presentation tool built around frame extraction.",
+        "problem": "Collect representative visuals from video and arrange them in a portable presentation.",
+        "approach": [
+          "Extracts representative frames from online videos.",
+          "Assembles selected frames into a presentation PDF."
+        ],
+        "result": "Creates a PDF presentation from frames selected out of an online video.",
+        "stack": "Python, yt-dlp, FFmpeg, OpenCV, ReportLab",
+        "different": "",
+        "githubUrl": "https://github.com/celeste-strawberries/YT2PDF"
+      },
+      {
+        "id": "mieruka",
+        "cardTitle": "Energy systems",
+        "icon": "eye",
+        "art": "linear-gradient(120deg,#16262c,#33565e 50%,#a8c3b8)",
+        "title": "Mieruka",
+        "summary": "A household energy-monitoring prototype that visualizes appliance use and potential waste.",
+        "tags": ["Django", "React", "MQTT"],
+        "stamp": "Prototype",
+        "sub": "A household energy-monitoring prototype using simulated readings.",
+        "problem": "Make appliance-level energy use and utility totals easier to inspect.",
+        "approach": [
+          "Visualizes appliance consumption and highlights potential waste.",
+          "Provides utility-level aggregate views.",
+          "Uses simulated readings in the prototype."
+        ],
+        "result": "A monitoring prototype that presents simulated appliance readings and utility-level views.",
+        "stack": "Python, Django, React, TypeScript, MQTT, C++",
+        "different": "",
+        "githubUrl": "https://github.com/celeste-strawberries/Mieruka"
+      },
+      {
+        "id": "kitty-pc",
+        "cardTitle": "Connected systems",
+        "icon": "bubble",
+        "art": "linear-gradient(180deg,#2b2a33,#7c6a6a 55%,#e0a84a)",
+        "title": "Kitty-PC",
+        "summary": "An Android phone-to-PC controller for pointer, keyboard, gamepad, and optional screen streaming.",
+        "tags": ["Kotlin", "Jetpack Compose", "Python"],
+        "stamp": "Project",
+        "sub": "A phone-to-PC controller with multiple input modes.",
+        "problem": "Support convenient PC control from an Android phone.",
+        "approach": [
+          "Provides pointer and keyboard controls.",
+          "Supports gamepad input and optional screen streaming."
+        ],
+        "result": "An Android controller for interacting with a PC using several input modes.",
+        "stack": "Kotlin, Jetpack Compose, Python",
+        "different": "",
+        "githubUrl": "https://github.com/celeste-strawberries/Kitty-PC"
+      }
+    ]
+  },
+  "experience": {
+    "kicker": "Education and events",
+    "kickerIcon": "sablier",
+    "title": "Learning through engineering",
+    "lede": "Engineering studies and participation in collaborative hackathons.",
+    "steps": [
+      {
+        "when": "Current",
+        "title": "Artificial Intelligence Engineering",
+        "org": "ESPRIT · Tunisia",
+        "bullets": ["Third-year studies · Class 3AI5"]
+      },
+      {
+        "when": "2026",
+        "title": "KIZUNA 2026",
+        "org": "Hackathon",
+        "bullets": []
+      },
+      {
+        "when": "2025",
+        "title": "C++ SPARK 2025",
+        "org": "Hackathon",
+        "bullets": []
+      },
+      {
+        "when": "Participation",
+        "title": "The Youth Speak Hackathon",
+        "org": "AIESEC Tunisia",
+        "bullets": []
+      }
+    ]
+  },
+  "skills": {
+    "kicker": "Technical toolkit",
+    "kickerIcon": "key",
+    "title": "Tools for practical AI systems",
+    "groups": [
+      {
+        "title": "AI engineering & computer vision",
+        "icon": "camera",
+        "tags": [
+          "Local language models",
+          "ONNX Runtime",
+          "Machine learning",
+          "Computer vision",
+          "OpenCV",
+          "NumPy",
+          "pandas",
+          "FFmpeg",
+          "yt-dlp",
+          "ReportLab",
+          "discord.py"
+        ]
+      },
+      {
+        "title": "Programming languages",
+        "icon": "key",
+        "tags": [
+          "Python",
+          "Rust",
+          "TypeScript",
+          "JavaScript",
+          "Kotlin",
+          "Java",
+          "C++",
+          "PHP",
+          "SQL",
+          "PowerShell",
+          "GDScript",
+          "DAX"
+        ]
+      },
+      {
+        "title": "Backend & APIs",
+        "icon": "sablier",
+        "tags": [
+          "Django",
+          "Flask",
+          "Axum",
+          "Tokio",
+          "Node.js",
+          "WebSockets",
+          "OpenAPI",
+          "Reqwest",
+          "HTTPX"
+        ]
+      },
+      {
+        "title": "Frontend & desktop",
+        "icon": "polaroid",
+        "tags": [
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Electron",
+          "PixiJS",
+          "Jetpack Compose",
+          "AndroidX",
+          "Material Components",
+          "Qt 6",
+          "JavaFX",
+          "Bootstrap 5",
+          "Textual",
+          "Rich"
+        ]
+      },
+      {
+        "title": "Data & databases",
+        "icon": "eye",
+        "tags": [
+          "SQLite",
+          "SQLx",
+          "MySQL/MariaDB",
+          "SQL Server",
+          "Turso",
+          "SQLAlchemy",
+          "pyodbc",
+          "SSIS",
+          "Power BI",
+          "pandas",
+          "NumPy"
+        ]
+      },
+      {
+        "title": "IoT & automation",
+        "icon": "lighthouse",
+        "tags": [
+          "MQTT",
+          "Embedded C++/Python",
+          "Selenium",
+          "Playwright",
+          "pynput",
+          "mss",
+          "vgamepad"
+        ]
+      },
+      {
+        "title": "Game & multimedia",
+        "icon": "bubble",
+        "tags": ["Godot 4", "SDL2", "SDL2_mixer"]
+      },
+      {
+        "title": "Tools & platforms",
+        "icon": "rewind",
+        "tags": [
+          "Git/GitHub",
+          "Docker",
+          "CMake",
+          "Gradle",
+          "Hatch",
+          "JBang",
+          "Visual Studio",
+          "electron-builder",
+          "Vercel"
+        ]
+      }
+    ]
+  },
+  "frames": {
+    "kicker": "Applied areas",
+    "kickerIcon": "camera",
+    "title": "Work through different lenses",
+    "lede": "A selection of themes reflected across the current project portfolio.",
+    "note": "Project themes shown as abstract illustrations.",
+    "items": [
+      { "caption": "Local language models", "art": "linear-gradient(180deg,#1d3b4a,#e7a35c)" },
+      { "caption": "Computer vision", "art": "linear-gradient(160deg,#2f1f1a,#8a4a36 55%,#d9a060)" },
+      { "caption": "Data workflows", "art": "linear-gradient(200deg,#11181b,#3b5a57 60%,#b9c9b0)" },
+      { "caption": "Software integration", "art": "linear-gradient(170deg,#3c3044,#a57a6a 60%,#f0c58a)" },
+      { "caption": "Energy monitoring", "art": "linear-gradient(190deg,#162016,#56704f 60%,#e4d09a)" },
+      { "caption": "Connected devices", "art": "linear-gradient(175deg,#202c3d,#5c7a92 55%,#f2d8ac)" }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "kickerIcon": "bubble",
+    "title": "Get in touch",
+    "email": "ahmedridha.lazhari@esprit.tn",
+    "githubUrl": "https://github.com/celeste-strawberries",
+    "githubLabel": "View GitHub profile",
+    "emailButtonLabel": "Email",
+    "lede": "Open to conversations about AI engineering, applied AI projects, and technical collaboration.",
+    "note": {
+      "text": "For AI engineering opportunities, share a role or project brief.",
+      "small": "Email is the best way to connect."
+    }
+  },
+  "cv": {
+    "filename": "cv.pdf",
+    "downloadName": "Ahmed-Ridha-Lazhari-CV.pdf",
+    "sectionHeadings": {
+      "profile": "Profile",
+      "education": "Education",
+      "projects": "Selected projects",
+      "skills": "Technical skills",
+      "languages": "Languages",
+      "hackathons": "Hackathons"
+    },
+    "labels": {
+      "student": "Student",
+      "class": "Class",
+      "technologies": "Technologies"
+    }
+  }
+}
