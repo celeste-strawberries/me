@@ -1,15 +1,40 @@
 {
   "site": {
-    "name": "Your Name",
+    "name": "Ahmed Ridha Lazhari",
     "brandIcon": "butterfly",
     "nav": [
-      { "route": "home", "label": "Home" },
-      { "route": "work", "label": "Work" },
-      { "route": "experience", "label": "Experience" },
-      { "route": "skills", "label": "Skills" },
-      { "route": "frames", "label": "Frames" },
-      { "route": "guestbook", "label": "Guestbook" },
-      { "route": "contact", "label": "Contact" }
+      {
+        "route": "home",
+        "label": "Home"
+      },
+      {
+        "route": "work",
+        "label": "Projects"
+      },
+      {
+        "route": "experience",
+        "label": "Education"
+      },
+      {
+        "route": "skills",
+        "label": "Skills"
+      },
+      {
+        "route": "certifications",
+        "label": "Certifications"
+      },
+      {
+        "route": "frames",
+        "label": "Project visuals"
+      },
+      {
+        "route": "guestbook",
+        "label": "Guestbook"
+      },
+      {
+        "route": "contact",
+        "label": "Contact"
+      }
     ],
     "themeLight": "Light",
     "themeDark": "Dark",
@@ -17,49 +42,81 @@
     "themeAriaSuffix": "theme",
     "footer": {
       "icon": "lighthouse",
-      "tagline": "AI engineer · case files, frames and open to new roles",
+      "tagline": "AI engineering student · ESPRIT, Tunisia",
       "rewindLabel": "Rewind the tape",
-      "rewindIcon": "rewind"
+      "rewindIcon": "rewind",
+      "github": {
+        "label": "GitHub",
+        "url": "https://github.com/celeste-strawberries"
+      }
     },
     "loadError": "The page content could not load. Check that content.json is published next to the page.",
-    "chatFab": "Chat with Claude about this portfolio"
+    "chatFab": "Chat with Claude about this portfolio",
+    "titleSuffix": "AI Engineering Portfolio",
+    "description": "AI engineering projects in local LLMs, energy monitoring, computer vision, and practical software tools.",
+    "language": "en"
   },
-
   "home": {
-    "kicker": "hey, it's me",
+    "kicker": "AI ENGINEERING",
     "kickerIcon": "butterfly",
-    "name": "Your Name",
+    "name": "Ahmed Ridha Lazhari",
     "role": {
-      "before": "AI engineer building",
-      "highlight": "LLM systems",
-      "after": "and ML pipelines that hold up in production, with the evaluation and governance to back them."
+      "before": "Third-year AI engineering student building",
+      "highlight": "local LLM agents",
+      "after": "and practical tools that turn data into something people can use."
     },
     "buttons": [
-      { "label": "See the work", "href": "#work", "icon": "camera", "solid": true },
-      { "label": "Ask Claude about me", "action": "openChat", "icon": "bubble" }
+      {
+        "label": "See the work",
+        "href": "#work",
+        "icon": "camera",
+        "solid": true
+      },
+      {
+        "label": "Ask about the portfolio",
+        "action": "openChat",
+        "icon": "bubble"
+      },
+      {
+        "label": "Download CV",
+        "action": "downloadCV",
+        "icon": "polaroid",
+        "file": "cv.pdf",
+        "filename": "Ahmed-Ridha-Lazhari-CV.pdf"
+      }
     ],
-    "note": "Most of my job is making the model boring enough to trust.",
+    "note": "Projects on GitHub, with the code one click away.",
     "portrait": {
-      "alt": "Placeholder portrait. Replace with your own photo.",
-      "caption": "me, probably debugging",
-      "art": "linear-gradient(170deg,#2a3f47 0%,#6d6a52 42%,#d59a52 78%,#3a2a23 100%)"
+      "alt": "Portrait of Ahmed Ridha Lazhari",
+      "caption": "AI engineering in practice",
+      "art": "url(\"assets/me.png\")",
+      "src": "assets/me.png"
     },
     "about": {
       "kicker": "about",
       "kickerIcon": "eye",
-      "title": "I ship AI that people use on a Tuesday.",
+      "title": "AI tools, from local LLM agents to energy monitoring.",
       "paragraphs": [
-        "I work at the seam between data science and software engineering. I have built retrieval systems, forecasting services and document pipelines for clients in finance, manufacturing and the public sector.",
-        "I care about the parts that get skipped: evaluation sets, cost per request, failure modes, and the handover so the client's team can run it without me."
+        "Third-year engineering student at ESPRIT (Class 3AI5, Tunisia), specializing in Artificial Intelligence.",
+        "Projects span Python and Rust back ends, React and Android front ends, computer vision, and IoT. Each case file links to its repository."
       ],
       "stats": [
-        { "value": "4", "label": "LLM systems in production" },
-        { "value": "38%", "label": "less time spent on triage" },
-        { "value": "3", "label": "client teams trained to run them" }
+        {
+          "value": "4",
+          "label": "projects in this portfolio"
+        },
+        {
+          "value": "3",
+          "label": "hackathons"
+        },
+        {
+          "value": "B2",
+          "label": "English and French"
+        }
       ]
     },
     "principles": {
-      "title": "Principles I work by:",
+      "title": "Engineering principles:",
       "items": [
         "Measure before you claim.",
         "A demo is not a deployment.",
@@ -67,187 +124,329 @@
       ]
     }
   },
-
   "work": {
     "kicker": "selected work",
     "kickerIcon": "polaroid",
     "title": "Case files",
-    "lede": "Open a card to read the problem, the approach, what changed, and what I would do differently. Then ask Claude about it from the chat bubble.",
+    "lede": "Open a card to read what each project does and where its code lives. Then ask Claude about it from the chat bubble.",
     "labels": {
       "problem": "The problem",
       "approach": "The approach",
       "result": "What changed",
       "stack": "Stack",
-      "different": "What I would do differently",
+      "different": "Alternative approach",
       "askCase": "Ask Claude about this project",
-      "askPrompt": "Tell me more about the {title} project: what was hardest and what would you change?",
+      "askPrompt": "Explain {title}: what was the main challenge and what would change?",
       "close": "Close case file"
     },
     "cases": [
       {
-        "id": "rag",
-        "cardTitle": "Claims RAG",
-        "icon": "justice",
+        "id": "mieruka",
+        "cardTitle": "Mieruka",
+        "icon": "lighthouse",
         "art": "linear-gradient(150deg,#1f3a40,#5aa7a0 55%,#e6c58a)",
-        "title": "Claims knowledge assistant",
-        "summary": "Grounded answers over 40k policy and claims documents.",
-        "tags": ["RAG", "Azure OpenAI", "pgvector"],
-        "stamp": "Case closed",
-        "sub": "Internal assistant for claims handlers. Answers come with source passages.",
-        "problem": "Handlers spent long stretches searching policy PDFs for the clause that decided a claim.",
-        "approach": ["Chunking tuned per document type, with metadata for policy version and region.", "Hybrid search (keyword plus vector) with a reranker.", "Every answer cites its passages; low-confidence answers route to a human."],
-        "result": "Average lookup time fell by 40% in the pilot group, measured over six weeks.",
-        "stack": "Azure OpenAI, pgvector, LangGraph, RAGAS, Azure Monitor",
-        "different": "I would build the eval set with handlers from day one, not after the pilot."
+        "title": "Mieruka: energy monitoring prototype",
+        "summary": "Household energy-use prototype that shows appliance consumption and possible waste.",
+        "tags": [
+          "Python",
+          "Django",
+          "React",
+          "MQTT"
+        ],
+        "stamp": "Prototype",
+        "sub": "KIZUNA 2026 team project.",
+        "problem": "It is hard to see which appliances use the most energy, and where that energy is wasted.",
+        "approach": [
+          "Visualizes consumption per appliance.",
+          "Highlights potential waste.",
+          "Provides utility-level aggregate views."
+        ],
+        "result": "A working prototype. The demo uses simulated readings.",
+        "stack": "Python, Django, React, TypeScript, MQTT, C++",
+        "different": "Replace the simulated readings with real meter data.",
+        "github": "https://github.com/celeste-strawberries/Mieruka"
       },
       {
-        "id": "pdm",
-        "cardTitle": "Sensor watch",
-        "icon": "eye",
+        "id": "yt2pdf",
+        "cardTitle": "YT2PDF",
+        "icon": "polaroid",
         "art": "linear-gradient(200deg,#3b2a24,#b0553c 50%,#f0b766)",
-        "title": "Predictive maintenance",
-        "summary": "Anomaly detection on factory telemetry, with alerts ranked by cost.",
-        "tags": ["Time series", "PyTorch", "Kafka"],
-        "stamp": "Filed",
-        "sub": "Anomaly detection on factory line telemetry.",
-        "problem": "Operators received so many alerts that real faults were missed.",
-        "approach": ["Sequence model trained per machine family, with drift checks.", "Alerts scored by estimated downtime cost, not raw deviation.", "Streaming inference on Kafka with a fallback rule set."],
-        "result": "Unplanned stops dropped by 22% over the first quarter after rollout.",
-        "stack": "PyTorch, Kafka, Grafana, Python",
-        "different": "I would have involved operators earlier in choosing the thresholds."
+        "title": "YT2PDF: video to presentation",
+        "summary": "Extracts representative frames from online videos and builds presentation PDFs.",
+        "tags": [
+          "Python",
+          "OpenCV",
+          "FFmpeg"
+        ],
+        "stamp": "Built",
+        "sub": "Turns an online video into a slide-style PDF.",
+        "problem": "Long videos are hard to turn into something you can flip through like a presentation.",
+        "approach": [
+          "Downloads the video with yt-dlp.",
+          "Extracts representative frames with OpenCV and FFmpeg.",
+          "Assembles the frames into a PDF with ReportLab."
+        ],
+        "result": "Produces presentation PDFs from online videos.",
+        "stack": "Python, yt-dlp, FFmpeg, OpenCV, NumPy, ReportLab",
+        "different": "Add a way to pick frames by hand before the PDF is built.",
+        "github": "https://github.com/celeste-strawberries/YT2PDF"
       },
       {
-        "id": "eval",
-        "cardTitle": "Eval harness",
+        "id": "whitehat",
+        "cardTitle": "White-hat",
         "icon": "key",
         "art": "linear-gradient(120deg,#16262c,#33565e 50%,#a8c3b8)",
-        "title": "LLM evaluation harness",
-        "summary": "Regression tests for prompts and models, gated in CI.",
-        "tags": ["Evals", "GitHub Actions", "MLflow"],
-        "stamp": "Verified",
-        "sub": "Regression tests for prompts, models and retrieval.",
-        "problem": "Prompt edits shipped without anyone knowing what got worse.",
-        "approach": ["Golden datasets versioned alongside the code.", "Graders combining exact checks, rubric scoring and human spot checks.", "CI gate that blocks merges on regression beyond a set tolerance."],
-        "result": "Three regressions caught before release in the first month.",
-        "stack": "GitHub Actions, MLflow, pytest, custom graders",
-        "different": "I would track cost per eval run from the start."
+        "title": "White-hat: local LLM agent harness",
+        "summary": "Self-hosted service for local language models, with tools and persistent memory.",
+        "tags": [
+          "Rust",
+          "Axum",
+          "SQLite",
+          "LM Studio"
+        ],
+        "stamp": "In progress",
+        "sub": "Still being built.",
+        "problem": "Run local language models with tool use and memory in one place you control.",
+        "approach": [
+          "A Rust service built on Axum, with SQLite for persistent memory.",
+          "Connects to models served through LM Studio.",
+          "Optional Discord interface."
+        ],
+        "result": "In progress. This section will change as the project grows.",
+        "stack": "Rust, Axum, Tokio, SQLite, LM Studio, Python",
+        "different": "Nothing to report yet, since the project is still in progress.",
+        "github": "https://github.com/celeste-strawberries/white-hat"
       },
       {
-        "id": "doc",
-        "cardTitle": "Invoice reader",
-        "icon": "polaroid",
+        "id": "kittypc",
+        "cardTitle": "Kitty-PC",
+        "icon": "bubble",
         "art": "linear-gradient(180deg,#2b2a33,#7c6a6a 55%,#e0a84a)",
-        "title": "Document intelligence",
-        "summary": "Field extraction from scanned invoices with human review on low confidence.",
-        "tags": ["OCR", "Vision LLM", "FastAPI"],
-        "stamp": "Processed",
-        "sub": "Field extraction from scanned invoices.",
-        "problem": "Accounts payable keyed in invoices by hand, with frequent typos.",
-        "approach": ["OCR followed by a vision-capable model for fields.", "Confidence thresholds per field; anything uncertain goes to review.", "Corrections feed back into the evaluation set."],
-        "result": "94% field accuracy on held-out invoices, with review on the remaining 6%.",
-        "stack": "FastAPI, Azure Document Intelligence, Postgres",
-        "different": "I would have set up the review queue before tuning the model."
-      },
-      {
-        "id": "rai",
-        "cardTitle": "Model review",
-        "icon": "justice",
-        "art": "linear-gradient(160deg,#1a2a1f,#4c6b4e 50%,#d9c48d)",
-        "title": "Responsible AI review kit",
-        "summary": "PII, bias and drift checks, plus model cards generated from the pipeline.",
-        "tags": ["Governance", "Fairness", "Python"],
-        "stamp": "Reviewed",
-        "sub": "Checks that run before a model is released.",
-        "problem": "Model reviews were slow, manual and inconsistent between teams.",
-        "approach": ["PII scanning on training and prompt data.", "Subgroup performance and drift reports.", "Model cards generated automatically from pipeline metadata."],
-        "result": "Review time per model dropped from days to under an hour.",
-        "stack": "Python, Great Expectations, custom reporting",
-        "different": "I would publish the kit as a template so other teams could adapt it without me."
-      },
-      {
-        "id": "fc",
-        "cardTitle": "Demand forecast",
-        "icon": "lighthouse",
-        "art": "linear-gradient(190deg,#243047,#6c7fa0 55%,#f3d9a6)",
-        "title": "Demand forecasting service",
-        "summary": "Weekly forecasts for 900 SKUs, served behind a versioned API.",
-        "tags": ["Forecasting", "Docker", "MLflow"],
-        "stamp": "Live",
-        "sub": "Weekly forecasts for 900 SKUs.",
-        "problem": "Planners forecast in spreadsheets that nobody could reproduce.",
-        "approach": ["Hierarchical models with holiday and promotion features.", "Versioned models in MLflow, served behind an API.", "Forecast accuracy tracked against actuals each week."],
-        "result": "Forecast error improved on the long tail of low-volume products.",
-        "stack": "Docker, MLflow, Prophet, FastAPI",
-        "different": "I would have shipped the monitoring dashboard before the second model."
+        "title": "Kitty-PC: phone to PC controller",
+        "summary": "Controls a PC from an Android phone, with optional screen streaming.",
+        "tags": [
+          "Kotlin",
+          "Compose",
+          "Python"
+        ],
+        "stamp": "Built",
+        "sub": "Android app that controls a PC.",
+        "problem": "Use a phone as a remote control for a computer.",
+        "approach": [
+          "Pointer, keyboard and gamepad control from the phone.",
+          "Optional screen streaming back to the phone.",
+          "Jetpack Compose app with a Python side on the PC."
+        ],
+        "result": "A working phone-to-PC controller.",
+        "stack": "Kotlin, Jetpack Compose, Python",
+        "different": "Nothing specific yet; add notes here as the project develops.",
+        "github": "https://github.com/celeste-strawberries/Kitty-PC"
       }
     ]
   },
-
   "experience": {
-    "kicker": "experience",
+    "kicker": "education and hackathons",
     "kickerIcon": "sablier",
-    "title": "The choices that got me here",
-    "lede": "A timeline of roles, each with the decision that mattered most.",
+    "title": "Study and hackathons",
+    "lede": "Education and hackathon experience.",
     "steps": [
       {
-        "when": "2026 — now",
-        "title": "AI Engineer",
-        "org": "Consulting team, client delivery",
-        "bullets": ["Lead design of retrieval and evaluation for three client assistants.", "Set up cost and latency dashboards that finance now reads monthly."],
-        "choice": "Choice: wrote the eval set before the first prompt."
+        "when": "Now",
+        "title": "Engineering studies, Class 3AI5",
+        "org": "ESPRIT, Tunisia",
+        "bullets": [
+          "Third year, specializing in Artificial Intelligence."
+        ],
+        "choice": ""
       },
       {
-        "when": "2024 — 2026",
-        "title": "Machine Learning Engineer",
-        "org": "Manufacturing analytics",
-        "bullets": ["Moved forecasting and anomaly models from notebooks to versioned services.", "Cut unplanned downtime alerts that operators had been ignoring."],
-        "choice": "Choice: fewer alerts, each with a clear owner."
+        "when": "2026",
+        "title": "KIZUNA 2026",
+        "org": "Hackathon",
+        "bullets": [
+          "Team project: Mieruka, the energy monitoring prototype."
+        ],
+        "choice": ""
       },
       {
-        "when": "2021 — 2024",
-        "title": "Data Scientist",
-        "org": "Financial services",
-        "bullets": ["Built document classification and fraud features for a team of twelve analysts."],
-        "choice": "Choice: learned to write for people who will not read the code."
+        "when": "2025",
+        "title": "C++ SPARK 2025",
+        "org": "Hackathon",
+        "bullets": [
+          "Participated in the hackathon."
+        ],
+        "choice": ""
       },
       {
-        "when": "Before that",
-        "title": "Software Engineer",
-        "org": "Product engineering",
-        "bullets": ["Backend services and data pipelines. This is where I learned to write tests first."],
+        "when": "Hackathon",
+        "title": "The Youth Speak Hackathon",
+        "org": "Organized by AIESEC Tunisia",
+        "bullets": [
+          "Participated in the hackathon."
+        ],
         "choice": ""
       }
     ]
   },
-
   "skills": {
     "kicker": "skills",
     "kickerIcon": "key",
-    "title": "Tools in my pockets",
+    "title": "Technical toolkit",
     "groups": [
-      { "title": "Building with models", "icon": "camera", "tags": ["LLM apps", "RAG", "Agents and tool use", "Prompt evaluation", "Fine-tuning", "Vision LLMs"] },
-      { "title": "Engineering and ops", "icon": "sablier", "tags": ["Python", "PyTorch", "SQL", "Docker and Kubernetes", "CI/CD", "MLflow", "Azure, AWS, GCP"] },
-      { "title": "Governance and risk", "icon": "justice", "tags": ["Model cards", "Bias and drift", "Privacy and PII", "EU AI Act basics"] },
-      { "title": "Working with people", "icon": "bubble", "tags": ["Client workshops", "Technical writing", "Handover and training", "Stakeholder updates"] }
+      {
+        "title": "Languages",
+        "icon": "key",
+        "tags": [
+          "Python",
+          "Rust",
+          "TypeScript",
+          "JavaScript",
+          "Kotlin",
+          "Java",
+          "C++ (C++17)",
+          "PHP",
+          "SQL (T-SQL)",
+          "PowerShell",
+          "GDScript",
+          "DAX"
+        ]
+      },
+      {
+        "title": "Backend and APIs",
+        "icon": "camera",
+        "tags": [
+          "Django",
+          "Flask",
+          "Axum",
+          "Tokio",
+          "Node.js",
+          "WebSockets",
+          "OpenAPI",
+          "Reqwest",
+          "HTTPX"
+        ]
+      },
+      {
+        "title": "Frontend and desktop",
+        "icon": "polaroid",
+        "tags": [
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Electron",
+          "PixiJS",
+          "Jetpack Compose",
+          "AndroidX",
+          "Material Components",
+          "Qt 6",
+          "JavaFX",
+          "Bootstrap 5",
+          "Textual",
+          "Rich"
+        ]
+      },
+      {
+        "title": "Data and databases",
+        "icon": "sablier",
+        "tags": [
+          "SQLite",
+          "SQLx",
+          "MySQL/MariaDB",
+          "SQL Server",
+          "Turso",
+          "SQLAlchemy",
+          "pyodbc",
+          "SSIS",
+          "Power BI",
+          "pandas",
+          "NumPy"
+        ]
+      },
+      {
+        "title": "AI, vision and media",
+        "icon": "eye",
+        "tags": [
+          "Local LLMs (LM Studio API)",
+          "ONNX Runtime",
+          "OpenCV",
+          "FFmpeg",
+          "yt-dlp",
+          "ReportLab",
+          "discord.py"
+        ]
+      },
+      {
+        "title": "Hardware, IoT and automation",
+        "icon": "lighthouse",
+        "tags": [
+          "MQTT",
+          "Embedded firmware (C++/Python)",
+          "Selenium",
+          "Playwright",
+          "pynput",
+          "mss",
+          "vgamepad"
+        ]
+      },
+      {
+        "title": "Game and multimedia",
+        "icon": "rewind",
+        "tags": [
+          "Godot 4",
+          "SDL2",
+          "SDL2_mixer"
+        ]
+      },
+      {
+        "title": "Tools and DevOps",
+        "icon": "justice",
+        "tags": [
+          "Git/GitHub",
+          "Docker",
+          "CMake",
+          "Gradle",
+          "Hatch",
+          "JBang",
+          "Visual Studio",
+          "electron-builder",
+          "Vercel"
+        ]
+      }
     ]
   },
-
   "frames": {
     "kicker": "off the clock",
     "kickerIcon": "camera",
-    "title": "Frames",
-    "lede": "I shoot film when I want to stop optimising things. Swap these for your own photographs.",
-    "note": "Placeholder frames. Add real images as photos from your camera, keeping captions in the same style.",
+    "title": "Project snapshots",
+    "lede": "Illustrative views of AI systems, data workflows, and practical engineering.",
+    "note": "Visual summaries of project themes; detailed implementations are in the case files.",
     "items": [
-      { "caption": "Harbour, 17:42", "art": "linear-gradient(180deg,#1d3b4a,#e7a35c)" },
-      { "caption": "Old market, 09:10", "art": "linear-gradient(160deg,#2f1f1a,#8a4a36 55%,#d9a060)" },
-      { "caption": "Pier, after rain", "art": "linear-gradient(200deg,#11181b,#3b5a57 60%,#b9c9b0)" },
-      { "caption": "Night train, 22:05", "art": "linear-gradient(170deg,#3c3044,#a57a6a 60%,#f0c58a)" },
-      { "caption": "Forest path", "art": "linear-gradient(190deg,#162016,#56704f 60%,#e4d09a)" },
-      { "caption": "Rooftops, golden hour", "art": "linear-gradient(175deg,#202c3d,#5c7a92 55%,#f2d8ac)" }
+      {
+        "caption": "Energy monitoring",
+        "art": "linear-gradient(180deg,#1d3b4a,#e7a35c)"
+      },
+      {
+        "caption": "Computer vision",
+        "art": "linear-gradient(160deg,#2f1f1a,#8a4a36 55%,#d9a060)"
+      },
+      {
+        "caption": "Local LLM agents",
+        "art": "linear-gradient(200deg,#11181b,#3b5a57 60%,#b9c9b0)"
+      },
+      {
+        "caption": "Desktop and mobile tools",
+        "art": "linear-gradient(170deg,#3c3044,#a57a6a 60%,#f0c58a)"
+      },
+      {
+        "caption": "Data workflows",
+        "art": "linear-gradient(190deg,#162016,#56704f 60%,#e4d09a)"
+      },
+      {
+        "caption": "Applied experimentation",
+        "art": "linear-gradient(175deg,#202c3d,#5c7a92 55%,#f2d8ac)"
+      }
     ]
   },
-
   "guestbook": {
     "kicker": "guestbook",
     "kickerIcon": "bubble",
@@ -258,8 +457,8 @@
     "namePlaceholder": "Anonymous",
     "textLabel": "Your note",
     "textPlaceholder": "What did you think of the work?",
-    "sendNew": "Pin my note",
-    "sendUpdate": "Update my note",
+    "sendNew": "Pin note",
+    "sendUpdate": "Update note",
     "emptyText": "No notes yet. Be the first to pin one.",
     "removeLabel": "Remove this note",
     "anonymous": "Anonymous",
@@ -281,22 +480,24 @@
       "removeFailed": "Could not remove that note. Try again."
     }
   },
-
   "contact": {
     "kicker": "contact",
     "kickerIcon": "bubble",
     "title": "Get in touch",
-    "email": "you@example.com",
+    "email": "ahmedridha.lazhari@esprit.tn",
     "copyLabel": "Copy email",
     "copiedLabel": "Copied",
     "copyFallbackLabel": "Selected, press Ctrl+C",
-    "lede": "Open to AI engineering roles in consulting, especially work on LLM systems, evaluation and responsible AI delivery.",
+    "lede": "Aspiring AI engineer. Get in touch about projects or opportunities. GitHub: github.com/celeste-strawberries",
     "note": {
-      "text": "Hi! I'd like to talk about an AI role on your team.",
-      "small": "Reply within two working days."
+      "text": "For AI engineering opportunities, get in touch by email.",
+      "small": "Email is the preferred contact method."
+    },
+    "github": {
+      "label": "GitHub profile",
+      "url": "https://github.com/celeste-strawberries"
     }
   },
-
   "assistant": {
     "name": "Ask Claude",
     "subtitle": "About this portfolio",
@@ -304,10 +505,22 @@
     "sendLabel": "Send",
     "closeLabel": "Close chat",
     "chips": [
-      { "label": "Most impressive project?", "question": "What is the most impressive project and why?" },
-      { "label": "How do you evaluate LLMs?", "question": "How do you evaluate LLM systems before they go live?" },
-      { "label": "Why Deloitte?", "question": "What would you bring to a Deloitte AI engineering team?" },
-      { "label": "Responsible AI?", "question": "How do you handle responsible AI and governance?" }
+      {
+        "label": "Most impressive project?",
+        "question": "Which project is the most impressive and why?"
+      },
+      {
+        "label": "What is White-hat?",
+        "question": "What is the White-hat project?"
+      },
+      {
+        "label": "Languages?",
+        "question": "Which programming languages and human languages do you know?"
+      },
+      {
+        "label": "Education?",
+        "question": "Where are you studying?"
+      }
     ],
     "unavailable": "The assistant is not available for this visit. You can still read the case files and leave a note.",
     "messages": {
@@ -316,7 +529,7 @@
       "error": "Something went wrong. Try again.",
       "notGranted": "Claude isn't allowed to answer on this visit, so the chat is off.",
       "rateLimited": "Too many questions for now. Try again in a little while.",
-      "refused": "I can't answer that one. Try asking another way."
+      "refused": "That question cannot be answered. Try asking another way."
     },
     "rules": [
       "You are the assistant in a chat bubble on this AI engineer's portfolio page. Answer visitors' questions about the owner's work, skills and experience, using ONLY the facts below.",
@@ -329,17 +542,51 @@
       "FACTS:"
     ],
     "factsIntro": [
-      "Owner: an AI engineer (the portfolio uses \"Your Name\" as a placeholder).",
-      "Positioning: builds LLM systems and ML pipelines for production, with evaluation and governance. Works at the seam between data science and software engineering. Targets AI engineering roles in consulting, especially Deloitte-style client delivery.",
-      "Stats: 4 LLM systems in production; 38% less time on triage; 3 client teams trained to run systems.",
+      "Owner: Ahmed Ridha Lazhari, third-year engineering student at ESPRIT (Class 3AI5, Tunisia), specializing in Artificial Intelligence. Aspiring AI engineer.",
+      "Positioning: builds AI tools, from local LLM agents to energy monitoring and desktop or mobile apps.",
+      "Stats: 4 projects in this portfolio; 3 hackathons; English B2 and French B2.",
       "Principles: measure before you claim; a demo is not a deployment; every model needs an owner and an off switch.",
       "Experience:",
-      "- 2026 to now, AI Engineer, consulting team: leads retrieval and evaluation design for three client assistants; cost and latency dashboards read monthly by finance. Choice: wrote the eval set before the first prompt.",
-      "- 2024 to 2026, Machine Learning Engineer, manufacturing analytics: moved forecasting and anomaly models into versioned services; cut downtime alerts operators had ignored. Choice: fewer alerts, each with an owner.",
-      "- 2021 to 2024, Data Scientist, financial services: document classification and fraud features for twelve analysts. Choice: write for people who will not read the code.",
-      "- Earlier, Software Engineer, product engineering: backend services and data pipelines; learned to write tests first.",
-      "Skills: LLM apps, RAG, agents and tool use, prompt evaluation, fine-tuning, vision LLMs; Python, PyTorch, SQL, Docker, Kubernetes, CI/CD, MLflow, Azure, AWS, GCP; model cards, bias and drift, privacy and PII, EU AI Act basics; client workshops, technical writing, handover and training.",
-      "Contact: use the contact page. The email is a placeholder."
+      "- Now: engineering studies in Artificial Intelligence at ESPRIT, Class 3AI5, third year.",
+      "- 2026, KIZUNA 2026 hackathon: team project Mieruka, the energy monitoring prototype.",
+      "- 2025, C++ SPARK 2025 hackathon.",
+      "- The Youth Speak Hackathon, organized by AIESEC Tunisia.",
+      "Skills: Python, Rust, TypeScript, JavaScript, Kotlin, Java, C++, PHP, SQL, PowerShell; Django, Flask, Axum, React, Electron, Jetpack Compose, Qt 6; SQLite, MySQL, SQL Server, pandas, Power BI; local LLMs via LM Studio, ONNX Runtime, OpenCV, FFmpeg; MQTT, embedded firmware, Selenium, Playwright; Docker, CMake, Git, Vercel.",
+      "Certifications: none listed on the page yet.",
+      "Contact: ahmedridha.lazhari@esprit.tn; GitHub github.com/celeste-strawberries."
+    ]
+  },
+  "certifications": {
+    "kicker": "certifications",
+    "kickerIcon": "key",
+    "title": "Certifications",
+    "lede": "Credentials and completed courses.",
+    "emptyText": "No certifications listed yet.",
+    "items": []
+  },
+  "cv": {
+    "filename": "cv.pdf",
+    "downloadName": "Ahmed-Ridha-Lazhari-CV.pdf",
+    "sectionHeadings": {
+      "profile": "Profile",
+      "education": "Education and experience",
+      "projects": "Projects",
+      "skills": "Technical skills",
+      "languages": "Languages",
+      "certifications": "Certifications"
+    },
+    "labels": {
+      "technologies": "Technologies"
+    },
+    "languages": [
+      {
+        "name": "English",
+        "level": "B2"
+      },
+      {
+        "name": "French",
+        "level": "B2"
+      }
     ]
   }
 }

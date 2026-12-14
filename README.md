@@ -1,20 +1,16 @@
 # Ahmed Ridha Lazhari Portfolio
 
-Static, JSON-driven portfolio published with GitHub Pages. The site source is
-in [`site/`](./site), and the build creates a ready-to-publish `build/` folder.
-The supplied template archive is unpacked in [`portfolio-site/`](./portfolio-site);
-the production build uses its icon assets while keeping the verified profile data in `site/content.json`.
+Static, JSON-driven portfolio published with GitHub Pages. The single-file
+design is in [`portfolio-site/index.html`](./portfolio-site/index.html), with
+editable page content in [`portfolio-site/content.json`](./portfolio-site/content.json).
+The user's portrait and icon assets are kept alongside the page source.
 
-## Updating portfolio content
+## Updating the portfolio
 
-Edit [`site/content.json`](./site/content.json) to update profile information,
-projects, education, skills, focus areas, contact links, and visitor-facing
-copy. Add or remove project entries in `work.cases`. Project artwork is
-created from the gradient values in the JSON; no unrelated project images are
-used.
-
-The CV is generated from that same JSON whenever the site is built. Update its
-sections and labels in the `cv` object; there is no separate PDF to maintain.
+Edit `portfolio-site/content.json` to change the profile, projects, education,
+skills, contact details, and visible copy. Project cards are driven by
+`work.cases`; the PDF CV is generated from the same JSON whenever the site is
+built. Keep its `cv` section and the home-page download button in sync.
 
 ## Build and test
 
@@ -24,6 +20,8 @@ npm test
 npm run build
 ```
 
-The GitHub Actions workflow runs the tests and publishes `build/` to GitHub
-Pages on pushes to `master`. For local browser preview, serve the generated
-`build/` directory with any static HTTP server.
+The GitHub Actions workflow publishes the generated `build/` directory to
+GitHub Pages on pushes to `master`. For a local preview, serve `build/` with a
+static HTTP server. The optional chat and guestbook require the original
+Artifact runtime; on GitHub Pages, the page displays their unavailable states
+without affecting the rest of the portfolio.

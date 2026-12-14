@@ -3,8 +3,7 @@ const path = require("node:path");
 const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
 
 const root = path.resolve(__dirname, "..");
-const sourceDir = path.join(root, "site");
-const templateIconDir = path.join(root, "portfolio-site", "icons");
+const sourceDir = path.join(root, "portfolio-site");
 
 function htmlText(value) {
   return String(value)
@@ -20,29 +19,26 @@ function assertContent(content) {
     content.site?.titleSuffix,
     content.site?.description,
     content.site?.language,
-    content.site?.loadingLabel,
-    content.site?.loadError,
-    content.site?.brandIcon,
-    content.site?.brandLabel,
-    content.site?.navAriaLabel,
-    content.profile?.name,
-    content.profile?.email,
-    content.profile?.education?.institution,
-    content.profile?.portrait?.src,
+    content.home?.name,
+    content.home?.role?.before,
+    content.home?.role?.highlight,
+    content.home?.role?.after,
+    content.home?.portrait?.alt,
+    content.home?.portrait?.caption,
+    content.home?.portrait?.src,
+    content.home?.about?.title,
+    content.contact?.email,
+    content.contact?.github?.url,
     content.cv?.filename,
     content.cv?.downloadName,
-    ...["profile", "education", "projects", "skills", "languages", "hackathons"]
+    ...["profile", "education", "projects", "skills", "languages", "certifications"]
       .map((key) => content.cv?.sectionHeadings?.[key]),
-    content.cv?.labels?.student,
-    content.cv?.labels?.class,
     content.cv?.labels?.technologies,
   ];
   if (requiredText.some((value) => typeof value !== "string" || value.trim() === "")) {
     throw new Error("Portfolio content is missing required profile or section data.");
   }
-  if (!Array.isArray(content.work?.cases) || content.work.cases.length === 0) {
-    throw new Error("Portfolio must contain at least one project.");
-  }
+
   const requiredLists = [
     content.site?.nav,
     content.home?.buttons,
@@ -52,35 +48,37 @@ function assertContent(content) {
     content.experience?.steps,
     content.skills?.groups,
     content.frames?.items,
-    content.profile?.languages,
-    content.profile?.hackathons,
+    content.cv?.languages,
   ];
   if (requiredLists.some((items) => !Array.isArray(items) || items.length === 0)) {
     throw new Error("Portfolio content is missing required profile or section data.");
   }
+
   const projectIds = new Set();
   for (const project of content.work.cases) {
     if (!project.id || projectIds.has(project.id) || !project.title || !project.summary ||
         !project.stack || !Array.isArray(project.approach) || project.approach.length === 0 ||
-        !Array.isArray(project.tags) || !/^https:\/\//.test(project.githubUrl)) {
-      throw new Error("Each project must have a unique ID, descriptive content, tags, and an HTTPS source link.");
+        !Array.isArray(project.tags) || (project.github && !/^https:\/\//.test(project.github))) {
+      throw new Error("Each project must have a unique ID and descriptive content.");
     }
     projectIds.add(project.id);
   }
+
   if (!/^[a-zA-Z0-9._-]+\.pdf$/.test(content.cv.filename) ||
       !/^[a-zA-Z0-9._-]+\.pdf$/.test(content.cv.downloadName)) {
     throw new Error("CV filenames must be plain PDF filenames.");
   }
+  if (content.cv.filename !== content.home.buttons.find((button) => button.action === "downloadCV")?.file ||
+      content.cv.downloadName !== content.home.buttons.find((button) => button.action === "downloadCV")?.filename) {
+    throw new Error("CV download details must match the portfolio download button.");
+  }
   if (!/^[a-z]{2}(?:-[A-Z]{2})?$/.test(content.site.language)) {
     throw new Error("Site language must be a valid language tag.");
   }
-  if (!/^[a-zA-Z0-9_-]+$/.test(content.site.brandIcon)) {
-    throw new Error("Brand icon name must be a simple icon identifier.");
-  }
 
-  const portraitPath = path.resolve(sourceDir, content.profile.portrait.src);
+  const portraitPath = path.resolve(sourceDir, content.home.portrait.src);
   if (!portraitPath.startsWith(`${sourceDir}${path.sep}`) || !fs.existsSync(portraitPath)) {
-    throw new Error(`Profile portrait does not exist inside site/: ${content.profile.portrait.src}`);
+    throw new Error(`Profile portrait does not exist inside portfolio-site/: ${content.home.portrait.src}`);
   }
 }
 
@@ -145,23 +143,30 @@ async function createCv(content) {
   };
 
   newPage();
-  page.drawText(pdfText(content.profile.name), { x: left, y, size: 25, font: bold, color: ink });
+  page.drawText(pdfText(content.home.name), { x: left, y, size: 25, font: bold, color: ink });
   y -= 34;
-  page.drawText(pdfText(`${content.profile.education.program} ${content.cv.labels.student}`).toUpperCase(), { x: left, y, size: 10, font: bold, color: accent });
-  y -= 20;
-  drawLine(`${content.profile.email} | ${content.profile.githubUrl}`, { size: 9, color: muted, gap: 5 });
-  drawLine(content.profile.summary, { size: 10, color: ink, gap: 5 });
+  const role = content.home.role;
+  drawLine(`${role.before} ${role.highlight} ${role.after}`, { size: 10, font: bold, color: accent, gap: 7 });
+  drawLine(`${content.contact.email} | ${content.contact.github.url}`, { size: 9, color: muted, gap: 5 });
+
+  heading(content.cv.sectionHeadings.profile);
+  drawLine(content.home.about.title, { font: bold, size: 11, gap: 5 });
+  for (const paragraph of content.home.about.paragraphs) drawLine(paragraph, { size: 9, gap: 5 });
 
   heading(content.cv.sectionHeadings.education);
-  const education = content.profile.education;
-  drawLine(`${education.program} | ${education.institution}`, { font: bold });
-  drawLine(`${education.year} ${content.cv.labels.student}, ${content.cv.labels.class} ${education.class} | ${education.location}`, { color: muted });
+  for (const step of content.experience.steps) {
+    drawLine(`${step.when} | ${step.title}`, { font: bold, size: 10, gap: 3 });
+    drawLine(step.org, { size: 9, color: muted, gap: 3 });
+    for (const bullet of step.bullets || []) drawLine(`- ${bullet}`, { size: 9, indent: 10, gap: 3 });
+    if (step.choice) drawLine(step.choice, { size: 9, indent: 10, gap: 4 });
+    y -= 3;
+  }
 
   heading(content.cv.sectionHeadings.projects);
   for (const project of content.work.cases) {
-    drawLine(project.title, { font: bold, size: 11, gap: 3 });
+    drawLine(project.title, { font: bold, size: 10, gap: 3 });
     drawLine(project.summary, { size: 9, gap: 3 });
-    drawLine(`${content.cv.labels.technologies}: ${project.stack}`, { size: 8, color: muted, gap: 9 });
+    drawLine(`${content.cv.labels.technologies}: ${project.stack}`, { size: 8, color: muted, gap: 8 });
   }
 
   heading(content.cv.sectionHeadings.skills);
@@ -170,11 +175,15 @@ async function createCv(content) {
   }
 
   heading(content.cv.sectionHeadings.languages);
-  drawLine(content.profile.languages.map((language) => `${language.name} (${language.level})`).join(" | "));
+  drawLine(content.cv.languages.map((language) => `${language.name} (${language.level})`).join(" | "));
 
-  heading(content.cv.sectionHeadings.hackathons);
-  for (const event of content.profile.hackathons) {
-    drawLine(`${event.name} | ${event.organizer} | ${event.when}`, { size: 9 });
+  const certifications = content.certifications?.items || [];
+  if (certifications.length) {
+    heading(content.cv.sectionHeadings.certifications);
+    for (const item of certifications) {
+      drawLine(item.name, { font: bold, size: 10, gap: 3 });
+      drawLine([item.issuer, item.date].filter(Boolean).join(" | "), { size: 9, color: muted });
+    }
   }
 
   const pages = document.getPages();
@@ -196,23 +205,26 @@ async function buildSite(outputDir = path.join(root, "build")) {
 
   fs.rmSync(outputDir, { recursive: true, force: true });
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.cpSync(sourceDir, outputDir, { recursive: true });
-  fs.cpSync(templateIconDir, path.join(outputDir, "icons"), { recursive: true });
+  fs.copyFileSync(path.join(sourceDir, "index.html"), path.join(outputDir, "index.html"));
+  fs.copyFileSync(path.join(sourceDir, "content.json"), path.join(outputDir, "content.json"));
+  fs.cpSync(path.join(sourceDir, "icons"), path.join(outputDir, "icons"), { recursive: true });
+  fs.cpSync(path.join(sourceDir, "assets"), path.join(outputDir, "assets"), { recursive: true });
 
   const indexPath = path.join(outputDir, "index.html");
-  const html = fs.readFileSync(indexPath, "utf8")
-    .replaceAll("{{SITE_NAME}}", htmlText(content.site.name))
-    .replaceAll("{{SITE_TITLE_SUFFIX}}", htmlText(content.site.titleSuffix))
-    .replaceAll("{{SITE_DESCRIPTION}}", htmlText(content.site.description))
-    .replaceAll("{{SITE_LOADING_LABEL}}", htmlText(content.site.loadingLabel))
-    .replace('<html lang="en"', `<html lang="${htmlText(content.site.language)}"`);
-  if (html.includes("{{SITE_")) throw new Error("Unresolved site metadata placeholder.");
+  let html = fs.readFileSync(indexPath, "utf8")
+    .replace("{{SITE_TITLE}}", htmlText(`${content.site.name} | ${content.site.titleSuffix}`))
+    .replace("{{SITE_DESCRIPTION}}", htmlText(content.site.description))
+    .replace(/<html lang="[^"]*"/, `<html lang="${htmlText(content.site.language)}"`);
+  const embeddedContent = JSON.stringify(content).replace(/</g, "\\u003c");
+  const embeddedScript = `<script type="application/json" id="embedded-content">${embeddedContent}</script>`;
+  html = html.replace(
+    /<script type="application\/json" id="embedded-content">[\s\S]*?<\/script>/,
+    embeddedScript,
+  );
+  if (html.includes("{{SITE_") || !html.includes(embeddedScript)) {
+    throw new Error("Could not render portfolio metadata and embedded content.");
+  }
   fs.writeFileSync(indexPath, html);
-  const appPath = path.join(outputDir, "app.js");
-  const app = fs.readFileSync(appPath, "utf8")
-    .replace("{{SITE_LOAD_ERROR}}", JSON.stringify(content.site.loadError).replace(/</g, "\\u003c"));
-  if (app.includes("{{SITE_")) throw new Error("Unresolved site application placeholder.");
-  fs.writeFileSync(appPath, app);
   fs.writeFileSync(path.join(outputDir, content.cv.filename), await createCv(content));
 }
 
