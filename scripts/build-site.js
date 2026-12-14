@@ -54,6 +54,22 @@ function assertContent(content) {
     throw new Error("Portfolio content is missing required profile or section data.");
   }
 
+  for (const group of content.skills.groups) {
+    if (!Array.isArray(group.tags) || group.tags.length === 0) {
+      throw new Error(`Skill group is missing tags: ${group.title}`);
+    }
+    for (const skill of group.tags) {
+      const iconPath = content.skills.icons?.[skill];
+      if (typeof iconPath !== "string" || !/^icons\/skills\/[a-zA-Z0-9._-]+\.svg$/.test(iconPath)) {
+        throw new Error(`Skill is missing a local logo mapping: ${skill}`);
+      }
+      const resolvedIconPath = path.resolve(sourceDir, iconPath);
+      if (!resolvedIconPath.startsWith(`${sourceDir}${path.sep}`) || !fs.existsSync(resolvedIconPath)) {
+        throw new Error(`Skill logo does not exist inside portfolio-site/: ${iconPath}`);
+      }
+    }
+  }
+
   const projectIds = new Set();
   for (const project of content.work.cases) {
     if (!project.id || projectIds.has(project.id) || !project.title || !project.summary ||

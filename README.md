@@ -10,7 +10,8 @@ The user's portrait and icon assets are kept alongside the page source.
 Edit `portfolio-site/content.json` to change the profile, projects, education,
 skills, contact details, and visible copy. Project cards are driven by
 `work.cases`; the PDF CV is generated from the same JSON whenever the site is
-built. Keep its `cv` section and the home-page download button in sync.
+built. Keep its `cv` section and the home-page download button in sync. Each
+skill tag also needs an entry in `skills.icons` pointing to a local SVG.
 
 ## Build and test
 

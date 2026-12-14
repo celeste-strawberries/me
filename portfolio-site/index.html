@@ -231,7 +231,8 @@ dialog.file::backdrop{background:rgba(5,8,10,.6);animation:fade .3s both}
 .skill-groups h3{font:700 32px/1 var(--display);margin-bottom:16px;display:flex;align-items:center;gap:12px;color:var(--fg)}
 .skill-groups h3 .lis{--s:30px;color:var(--accent)}
 .tape-row{display:flex;flex-wrap:wrap;gap:10px}
-.tape{font:500 14px/1 var(--body);color:var(--ink);background:var(--tape-a);padding:9px 12px;transform:rotate(calc(var(--k,0) * 1deg));box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tape{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:500 14px/1 var(--body);color:var(--ink);background:var(--tape-a);padding:9px 12px;transform:rotate(calc(var(--k,0) * 1deg));box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tape .skill-logo{display:block;width:16px;height:16px;flex:none;object-fit:contain}
 .tape:hover{transform:rotate(0deg) scale(1.08)}
 .tape:nth-child(3n){background:var(--tape-b)}
 .tape:nth-child(4n){background:var(--tape-c)}
@@ -1126,12 +1127,21 @@ function buildExperience(E){
 }
 
 function buildSkills(S){
+  const groups = S.groups.map(group => {
+    const tags = group.tags.map((skill, i) => h("span", {
+      class: "tape",
+      style: `--k:${((i * 7) % 5) - 2}`
+    },
+    h("img", { class: "skill-logo", src: S.icons[skill], alt: "", loading: "lazy", "aria-hidden": "true" }),
+    h("span", { text: skill })));
+    return h("div", {},
+      h("h3", {}, icon(group.icon, 30), group.title),
+      h("div", { class: "tape-row" }, tags));
+  });
   return h("div", { class: "wrap" },
     h("div", { class: "kicker-row" }, icon(S.kickerIcon, 26), h("p", { class: "kicker", text: S.kicker })),
     h("h2", { text: S.title }),
-    h("div", { class: "skill-groups" }, S.groups.map(g => h("div", {},
-      h("h3", {}, icon(g.icon, 30), g.title),
-      h("div", { class: "tape-row" }, g.tags.map((t, i) => h("span", { class: "tape", style: `--k:${((i * 7) % 5) - 2}`, text: t })))))));
+    h("div", { class: "skill-groups" }, groups));
 }
 
 function buildFrames(F){

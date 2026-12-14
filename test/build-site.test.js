@@ -29,6 +29,18 @@ test("portfolio data has the sections required by the page and generated CV", ()
   }), /required profile or section data/);
 });
 
+test("skill tags have local logos and assistant facts match API skills", () => {
+  const tags = new Set(content.skills.groups.flatMap((group) => group.tags));
+  const facts = content.assistant.factsIntro.join(" ");
+
+  assert.deepEqual(new Set(Object.keys(content.skills.icons)), tags);
+  assert.equal(tags.has("discord.py"), false);
+  for (const skill of ["Discord API", "REST APIs", "FastAPI"]) {
+    assert.ok(tags.has(skill));
+    assert.ok(facts.includes(skill));
+  }
+});
+
 test("portfolio copy is emoji-free and avoids first-person statements and placeholders", () => {
   const copy = JSON.stringify(content).replaceAll("assets/me.png", "");
   assert.doesNotMatch(copy, /\bI\b|\bmy\b|\bme\b|\bmine\b/i);
@@ -44,7 +56,9 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     await buildSite(outputDir);
     const html = fs.readFileSync(path.join(outputDir, "index.html"), "utf8");
     const publishedContent = JSON.parse(fs.readFileSync(path.join(outputDir, "content.json"), "utf8"));
-    const builtIcons = fs.readdirSync(path.join(outputDir, "icons")).sort();
+    const builtIcons = fs.readdirSync(path.join(outputDir, "icons"))
+      .filter((name) => name.endsWith(".svg"))
+      .sort();
     const pdf = fs.readFileSync(path.join(outputDir, content.cv.filename));
     const pdfDocument = await PDFDocument.load(pdf);
     const sourcePortrait = fs.readFileSync(path.join(root, "portfolio-site", content.home.portrait.src));
@@ -57,9 +71,16 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     assert.ok(html.includes('class="burn"'));
     assert.ok(html.includes(`"title":"${content.frames.title}"`));
     assert.match(html, /background:var\(--art\) center\/cover no-repeat/);
+    assert.match(html, /S\.icons\[skill\]/);
     assert.doesNotMatch(html, /\{\{SITE_[^}]+\}\}/);
     assert.deepEqual(builtIcons, templateIcons.slice().sort());
     assert.deepEqual(publishedContent, content);
+    for (const iconPath of new Set(Object.values(content.skills.icons))) {
+      assert.deepEqual(
+        fs.readFileSync(path.join(outputDir, iconPath)),
+        fs.readFileSync(path.join(root, "portfolio-site", iconPath)),
+      );
+    }
     assert.equal(pdf.subarray(0, 5).toString("ascii"), "%PDF-");
     assert.ok(pdfDocument.getPageCount() >= 1);
     assert.deepEqual(builtPortrait, sourcePortrait);
