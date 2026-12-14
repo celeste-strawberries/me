@@ -2,6 +2,8 @@
 
 Static, JSON-driven portfolio published with GitHub Pages. The site source is
 in [`site/`](./site), and the build creates a ready-to-publish `build/` folder.
+The supplied template archive is unpacked in [`portfolio-site/`](./portfolio-site);
+the production build uses its icon assets while keeping the verified profile data in `site/content.json`.
 
 ## Updating portfolio content
 

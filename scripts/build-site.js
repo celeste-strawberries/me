@@ -4,6 +4,7 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
 
 const root = path.resolve(__dirname, "..");
 const sourceDir = path.join(root, "site");
+const templateIconDir = path.join(root, "portfolio-site", "icons");
 
 function htmlText(value) {
   return String(value)
@@ -21,6 +22,7 @@ function assertContent(content) {
     content.site?.language,
     content.site?.loadingLabel,
     content.site?.loadError,
+    content.site?.brandIcon,
     content.site?.brandLabel,
     content.site?.navAriaLabel,
     content.profile?.name,
@@ -71,6 +73,9 @@ function assertContent(content) {
   }
   if (!/^[a-z]{2}(?:-[A-Z]{2})?$/.test(content.site.language)) {
     throw new Error("Site language must be a valid language tag.");
+  }
+  if (!/^[a-zA-Z0-9_-]+$/.test(content.site.brandIcon)) {
+    throw new Error("Brand icon name must be a simple icon identifier.");
   }
 
   const portraitPath = path.resolve(sourceDir, content.profile.portrait.src);
@@ -192,6 +197,7 @@ async function buildSite(outputDir = path.join(root, "build")) {
   fs.rmSync(outputDir, { recursive: true, force: true });
   fs.mkdirSync(outputDir, { recursive: true });
   fs.cpSync(sourceDir, outputDir, { recursive: true });
+  fs.cpSync(templateIconDir, path.join(outputDir, "icons"), { recursive: true });
 
   const indexPath = path.join(outputDir, "index.html");
   const html = fs.readFileSync(indexPath, "utf8")

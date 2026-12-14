@@ -88,9 +88,26 @@ h2{font:700 60px/1 var(--display);color:var(--fg)}
 .kicker{font:700 20px/1 var(--display);margin:0;letter-spacing:.02em}
 .lede{color:var(--muted);max-width:60ch;margin:14px 0 0}
 
-/* ---------- abstract glyphs ---------- */
+/* ---------- template glyphs ---------- */
 .lis{display:inline-grid;flex:none;width:var(--s,28px);height:var(--s,28px);place-items:center}
 .lis::before{content:"";width:42%;height:42%;border:1.6px solid currentColor;transform:rotate(45deg);border-radius:1px}
+.lis.i-butterfly,.lis.i-camera,.lis.i-polaroid,.lis.i-rewind,.lis.i-sablier,
+.lis.i-lighthouse,.lis.i-bubble,.lis.i-eye,.lis.i-justice,.lis.i-key{
+  display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat
+}
+.i-butterfly{--m:url("icons/butterfly.svg")}
+.i-camera{--m:url("icons/camera.svg")}
+.i-polaroid{--m:url("icons/polaroid.svg")}
+.i-rewind{--m:url("icons/rewind_swirl.svg")}
+.i-sablier{--m:url("icons/sablier.svg")}
+.i-lighthouse{--m:url("icons/lighthouse.svg")}
+.i-bubble{--m:url("icons/bubble.svg")}
+.i-eye{--m:url("icons/eye.svg")}
+.i-justice{--m:url("icons/justice.svg")}
+.i-key{--m:url("icons/key.svg")}
+.lis.i-butterfly::before,.lis.i-camera::before,.lis.i-polaroid::before,.lis.i-rewind::before,
+.lis.i-sablier::before,.lis.i-lighthouse::before,.lis.i-bubble::before,.lis.i-eye::before,
+.lis.i-justice::before,.lis.i-key::before{content:none}
 
 /* ---------- header ---------- */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .5s}

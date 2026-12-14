@@ -189,6 +189,7 @@ async function loadPortfolio() {
       `<a href="#${escapeHtml(item.route)}">${escapeHtml(item.label)}</a>`).join("");
     document.querySelector(".links").setAttribute("aria-label", data.site.navAriaLabel);
     document.querySelector(".brand").setAttribute("aria-label", data.site.brandLabel);
+    document.querySelector(".brand .lis").className = `lis i-${data.site.brandIcon}`;
     document.querySelector(".footer-copy").innerHTML = `${icon(data.site.footer.icon)} ${escapeHtml(data.site.footer.tagline)}`;
     document.querySelector(".rewind-btn").innerHTML = `${icon(data.site.footer.rewindIcon)}${escapeHtml(data.site.footer.rewindLabel)}`;
     configureTheme(data);

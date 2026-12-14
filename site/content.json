@@ -7,6 +7,7 @@
     "loadingLabel": "Loading portfolio...",
     "description": "AI engineering student at ESPRIT building practical systems around local language models, computer vision, and software integration.",
     "url": "https://celeste-strawberries.github.io/me/",
+    "brandIcon": "butterfly",
     "brandLabel": "Return to home",
     "nav": [
       { "route": "home", "label": "Home" },
