@@ -17,11 +17,11 @@ generated `build/` directory using a local static HTTP server.
 
 Chloe answers from portfolio data using local matching and curated responses;
 there is no model API call. The guestbook uses Supabase REST with public
-read/insert access protected by row-level security. Configure
-`guestbook.supabase.url` and `guestbook.supabase.publishableKey` in
-`content.json`, then apply `supabase/guestbook.sql` to the project. Until both
-values are configured, note fields remain editable and posting explains that
-database setup is required.
+read/insert access protected by row-level security. The current Supabase
+project URL and publishable key are configured in `content.json`, and
+`supabase/guestbook.sql` provisions the table and policies. If the connection
+is removed, note fields remain editable and posting explains that database
+setup is required.
 
 ## Design and content
 
