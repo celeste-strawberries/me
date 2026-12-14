@@ -8,6 +8,7 @@
 - `content.json` supplies the profile, projects, timeline, skills, page labels,
   contact details, and Chloe's welcome and fallback messages.
 - `assets/me.png` is the profile portrait.
+- `assets/favicon.png` is the butterfly tab icon.
 - `icons/` contains the SVG glyphs and local skill logos used by the page.
 
 Run `npm test` and `npm run build` from the repository root. The build copies

@@ -34,7 +34,7 @@ test("skill tags have local logos and Chloe replaces the old Claude integration"
 
   assert.deepEqual(new Set(Object.keys(content.skills.icons)), tags);
   assert.equal(tags.has("discord.py"), false);
-  for (const skill of ["Discord API", "REST APIs", "FastAPI"]) {
+  for (const skill of ["Discord API", "REST APIs", "FastAPI", "Supabase"]) {
     assert.ok(tags.has(skill));
   }
   assert.equal(content.assistant.name, "Chloe");
@@ -86,9 +86,12 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     const pdfDocument = await PDFDocument.load(pdf);
     const sourcePortrait = fs.readFileSync(path.join(root, "portfolio-site", content.home.portrait.src));
     const builtPortrait = fs.readFileSync(path.join(outputDir, content.home.portrait.src));
+    const sourceFavicon = fs.readFileSync(path.join(root, "portfolio-site", "assets", "favicon.png"));
+    const builtFavicon = fs.readFileSync(path.join(outputDir, "assets", "favicon.png"));
 
     assert.ok(html.includes(`<title>${content.site.name} | ${content.site.titleSuffix}</title>`));
     assert.ok(html.includes(`<meta name="description" content="${content.site.description}">`));
+    assert.match(html, /rel="icon" type="image\/png" href="assets\/favicon\.png"/);
     assert.ok(html.includes(`<html lang="${content.site.language}"`));
     assert.ok(html.includes('class="grain"'));
     assert.ok(html.includes('class="burn"'));
@@ -121,6 +124,7 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     assert.equal(pdf.subarray(0, 5).toString("ascii"), "%PDF-");
     assert.ok(pdfDocument.getPageCount() >= 1);
     assert.deepEqual(builtPortrait, sourcePortrait);
+    assert.deepEqual(builtFavicon, sourceFavicon);
     assert.equal(fs.existsSync(path.join(outputDir, "DEV_GUIDE.md")), false);
     assert.equal(fs.existsSync(path.join(outputDir, "build.py")), false);
   } finally {
