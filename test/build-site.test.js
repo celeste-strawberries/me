@@ -77,6 +77,8 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     const sourceAssistantEngine = fs.readFileSync(path.join(root, "portfolio-site", "assistant-engine.js"));
     const builtGuestbookClient = fs.readFileSync(path.join(outputDir, "guestbook-client.js"));
     const sourceGuestbookClient = fs.readFileSync(path.join(root, "portfolio-site", "guestbook-client.js"));
+    const builtSupabaseClient = fs.readFileSync(path.join(outputDir, "supabase-js.js"));
+    const builtSupabaseLicense = fs.readFileSync(path.join(outputDir, "SUPABASE-JS-LICENSE.txt"));
     const builtIcons = fs.readdirSync(path.join(outputDir, "icons"))
       .filter((name) => name.endsWith(".svg"))
       .sort();
@@ -94,6 +96,7 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     assert.match(html, /background:var\(--art\) center\/cover no-repeat/);
     assert.match(html, /S\.icons\[skill\]/);
     assert.match(html, /src="assistant-engine\.js"/);
+    assert.match(html, /src="supabase-js\.js"/);
     assert.match(html, /src="guestbook-client\.js"/);
     assert.doesNotMatch(html, /textIn\.disabled\s*=/);
     assert.doesNotMatch(html, /\{\{SITE_[^}]+\}\}/);
@@ -103,6 +106,12 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     assert.deepEqual(publishedContent, content);
     assert.deepEqual(builtAssistantEngine, sourceAssistantEngine);
     assert.deepEqual(builtGuestbookClient, sourceGuestbookClient);
+    assert.deepEqual(
+      builtSupabaseClient,
+      fs.readFileSync(path.join(root, "node_modules", "@supabase", "supabase-js", "dist", "umd", "supabase.js")),
+    );
+    assert.ok(builtSupabaseClient.length > 100_000);
+    assert.match(builtSupabaseLicense.toString("utf8"), /MIT License/);
     for (const iconPath of new Set(Object.values(content.skills.icons))) {
       assert.deepEqual(
         fs.readFileSync(path.join(outputDir, iconPath)),

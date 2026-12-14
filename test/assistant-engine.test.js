@@ -21,6 +21,13 @@ test("Chloe answers skill and contact questions from portfolio data", () => {
   assert.match(answer("How can someone get in touch?", content).text, /ahmedridha\.lazhari@esprit\.tn/);
 });
 
+test("Chloe recognizes natural study questions and identifies Ahmed from profile facts", () => {
+  const study = answer("Where is Ahmed studying?", content);
+  assert.match(study.text, /ESPRIT, Tunisia/);
+  assert.doesNotMatch(study.text, /KIZUNA|hackathon|not in the portfolio data/i);
+  assert.match(answer("Who is Ahmed?", content).text, /third-year engineering student at ESPRIT/i);
+});
+
 test("Chloe handles greetings and declines to invent unlisted facts", () => {
   assert.equal(answer("hello", content).text, content.assistant.messages.greeting);
   assert.equal(answer("What is Ahmed's favorite movie?", content).text, content.assistant.messages.fallback);

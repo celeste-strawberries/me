@@ -68,11 +68,15 @@
       };
     }
 
-    if (matchesAny(q, ["education", "study", "studies", "university", "school"])) {
+    if (
+      matchesAny(q, ["education", "study", "studies", "university", "school", "college"]) ||
+      /\bstud(?:y|ies|ying|ied)\b|\buniversit(?:y|ies)\b/.test(q)
+    ) {
       const education = content.experience.steps
+        .filter((step) => /\bstud(?:y|ies|ying|ied)\b|\beducation\b|\bdegree\b/i.test(`${step.title} ${step.org}`))
         .map((step) => `${step.when}: ${step.title} at ${step.org}`)
         .join("; ");
-      return { text: education, projectId: null };
+      return { text: education || assistant.messages.fallback, projectId: null };
     }
 
     if (matchesAny(q, ["language", "languages", "programming language", "human language"])) {

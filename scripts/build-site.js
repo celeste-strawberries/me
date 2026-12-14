@@ -249,6 +249,14 @@ async function buildSite(outputDir = path.join(root, "build")) {
   fs.copyFileSync(path.join(sourceDir, "content.json"), path.join(outputDir, "content.json"));
   fs.copyFileSync(path.join(sourceDir, "assistant-engine.js"), path.join(outputDir, "assistant-engine.js"));
   fs.copyFileSync(path.join(sourceDir, "guestbook-client.js"), path.join(outputDir, "guestbook-client.js"));
+  fs.copyFileSync(
+    path.join(root, "node_modules", "@supabase", "supabase-js", "dist", "umd", "supabase.js"),
+    path.join(outputDir, "supabase-js.js"),
+  );
+  fs.copyFileSync(
+    path.join(root, "node_modules", "@supabase", "supabase-js", "LICENSE"),
+    path.join(outputDir, "SUPABASE-JS-LICENSE.txt"),
+  );
   fs.cpSync(path.join(sourceDir, "icons"), path.join(outputDir, "icons"), { recursive: true });
   fs.cpSync(path.join(sourceDir, "assets"), path.join(outputDir, "assets"), { recursive: true });
 

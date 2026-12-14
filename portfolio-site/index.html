@@ -66,7 +66,11 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;scrollbar-color:var(--line) var(--bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line);border:2px solid var(--bg);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 body{
   margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));
@@ -256,13 +260,24 @@ textarea.field{min-height:120px;resize:vertical}
 input.field:focus,textarea.field:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--glow)}
 .hint{font-size:13px;color:var(--muted);margin:10px 0 0;min-height:1.2em}
 .hint.err{color:var(--rust)}
-.notes{display:grid;gap:18px;max-height:640px;overflow:auto;padding:4px 6px 4px 4px}
+.gb-auth{display:grid;gap:10px;margin:12px 0 20px;padding:14px;background:var(--field-bg);border:1px solid var(--line);border-radius:8px}
+.gb-auth p{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.gb-auth p.err{color:var(--rust)}
+.gb-auth-actions{display:flex;flex-wrap:wrap;gap:8px}
+.gb-auth-actions .btn{font-size:13px;padding:9px 12px}
+.gb-auth-account{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gb-auth-account span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.gb-auth-account .btn{flex:none}
+.notes{display:grid;gap:18px;padding:4px 8px 8px 4px}
 .note{background:var(--paper);color:var(--ink);padding:18px 20px 16px;position:relative;transform:rotate(var(--nr,0deg));box-shadow:0 8px 18px rgba(0,0,0,.15);animation:noteIn .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--ni,0) * 80ms)}
 .note:nth-child(odd){--nr:-.8deg}
 .note:nth-child(even){--nr:.6deg}
 @keyframes noteIn{from{opacity:0;transform:translateY(16px) rotate(var(--nr,0deg)) scale(.97)}to{opacity:1;transform:rotate(var(--nr,0deg))}}
 .note p{margin:0;font:500 21px/1.3 var(--display);white-space:pre-wrap;overflow-wrap:anywhere}
 .note small{display:block;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.note-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.note-actions button{background:transparent;color:var(--ink-2);border:1px solid currentColor;border-radius:var(--radius-pill);padding:4px 11px;font:600 12px/1.4 var(--body);cursor:pointer}
+.note-actions button:hover{background:var(--ink);color:var(--paper)}
 .note .del{position:absolute;top:8px;right:8px;background:var(--ink);color:var(--paper);border:0;border-radius:var(--radius-pill);width:26px;height:26px;cursor:pointer;font-size:14px}
 .empty{font:500 22px/1.3 var(--display);color:var(--muted);padding:20px 0}
 
@@ -895,16 +910,41 @@ main.rewinding{animation:rewind 1.1s steps(18) both}
     "emptyText": "No notes yet. Be the first to post.",
     "removeLabel": "Remove this note",
     "anonymous": "Anonymous",
+    "signInTitle": "Sign in to manage your notes",
+    "signInPrompt": "Posting is open to everyone. Sign in with Google or GitHub to edit your own note.",
+    "signInGoogle": "Continue with Google",
+    "signInGitHub": "Continue with GitHub",
+    "signOut": "Sign out",
+    "editLabel": "Edit",
+    "deleteLabel": "Remove",
+    "saveUpdate": "Save changes",
+    "cancelEdit": "Cancel",
+    "confirmRemove": "Remove this guestbook note?",
     "messages": {
       "setupRequired": "Guestbook database setup is required before notes can be posted.",
       "invalidConfig": "The guestbook database settings are invalid. Please check the setup.",
       "loading": "Loading public notes…",
       "loadFailed": "The guestbook could not load. Please try again later.",
       "ready": "Notes are public. Add one below.",
+      "signedIn": "Signed in. Notes posted with this account can be edited or removed.",
+      "ownerSignedIn": "Owner access confirmed. You can manage any note.",
+      "signedOut": "Posting is open to everyone. Sign in to manage your own notes.",
+      "editing": "Editing note. Save changes or cancel.",
+      "signInUnavailable": "Sign-in is unavailable because the authentication client did not load.",
+      "signInFailed": "Sign-in could not start. Check the provider setup and try again.",
+      "providerSetupRequired": "Google and GitHub sign-in are not enabled yet. The project owner needs to add OAuth credentials in Supabase.",
+      "oauthFailed": "Sign-in could not be completed. Please try again.",
+      "signOutFailed": "Could not sign out. Please try again.",
       "writeFirst": "Write a note first.",
       "posting": "Posting…",
       "posted": "Your note is now on the board. Thanks for stopping by.",
-      "postFailed": "Your note could not be posted. Please try again."
+      "postFailed": "Your note could not be posted. Please try again.",
+      "updating": "Saving changes…",
+      "updated": "Your note has been updated.",
+      "updateFailed": "Your note could not be updated. Check that you are signed in as its author.",
+      "removing": "Removing note…",
+      "removed": "Note removed.",
+      "removeFailed": "That note could not be removed. Check your access and try again."
     },
     "supabase": {
       "url": "https://kvgfqsjvybgigqfkgcds.supabase.co",
@@ -972,6 +1012,7 @@ main.rewinding{animation:rewind 1.1s steps(18) both}
 }
 </script>
 <script src="assistant-engine.js"></script>
+<script src="supabase-js.js"></script>
 <script src="guestbook-client.js"></script>
 <script>
 /* ---------- helpers ---------- */
@@ -1137,11 +1178,22 @@ function buildGuestbook(G){
     h("div", { class: "gb-grid" },
       h("div", { class: "panel" },
         h("h3", { text: G.formTitle }),
+        h("div", { class: "gb-auth" },
+          h("p", { text: G.signInPrompt }),
+          h("div", { class: "gb-auth-actions", id: "gb-auth-actions" },
+            h("button", { class: "btn", id: "gb-google", type: "button", text: G.signInGoogle }),
+            h("button", { class: "btn", id: "gb-github", type: "button", text: G.signInGitHub })),
+          h("div", { class: "gb-auth-account", id: "gb-auth-account", hidden: true },
+            h("span", { id: "gb-user-label" }),
+            h("button", { class: "btn", id: "gb-signout", type: "button", text: G.signOut })),
+          h("p", { id: "gb-auth-status", "aria-live": "polite", text: G.messages.signedOut })),
         h("label", { for: "gb-name", text: G.nameLabel }),
         h("input", { class: "field", id: "gb-name", maxlength: "40", placeholder: G.namePlaceholder }),
         h("label", { for: "gb-text", text: G.textLabel }),
         h("textarea", { class: "field", id: "gb-text", maxlength: "280", placeholder: G.textPlaceholder }),
-        h("div", { class: "btns", style: "margin-top:16px" }, h("button", { class: "btn solid", id: "gb-send", type: "button", text: G.sendNew })),
+        h("div", { class: "btns", style: "margin-top:16px" },
+          h("button", { class: "btn solid", id: "gb-send", type: "button", text: G.sendNew }),
+          h("button", { class: "btn", id: "gb-cancel", type: "button", hidden: true, text: G.cancelEdit })),
         h("p", { class: "hint", id: "gb-hint", "aria-live": "polite", text: G.messages.loading })),
       h("div", {},
         h("div", { class: "notes", id: "gb-list", "aria-live": "polite" }),
@@ -1332,12 +1384,28 @@ async function initGuestbook(){
   const G = C.guestbook, M = G.messages;
   const send = $("#gb-send"), hint = $("#gb-hint"), list = $("#gb-list"), empty = $("#gb-empty");
   const nameIn = $("#gb-name"), textIn = $("#gb-text");
+  const authActions = $("#gb-auth-actions"), account = $("#gb-auth-account");
+  const authStatus = $("#gb-auth-status"), userLabel = $("#gb-user-label");
+  const cancel = $("#gb-cancel");
+  const authReturnParams = new URLSearchParams(window.location.search);
+  const authReturnError = authReturnParams.has("error");
+  const providerNotEnabled = `${authReturnParams.get("error") || ""} ${authReturnParams.get("error_description") || ""}`
+    .toLowerCase().includes("provider is not enabled");
   let client;
+  let authClient = null;
   let configurationError = false;
   let entries = [];
+  let currentUser = null;
+  let isOwner = false;
+  let editingId = null;
 
   try{
-    client = GuestbookClient.create(G.supabase);
+    if(window.supabase?.createClient){
+      authClient = window.supabase.createClient(G.supabase.url, G.supabase.publishableKey, {
+        auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, flowType: "pkce" },
+      });
+    }
+    client = GuestbookClient.create(G.supabase, fetch, authClient);
   }catch(error){
     configurationError = true;
     console.error("Invalid Supabase guestbook configuration.", error);
@@ -1350,11 +1418,138 @@ async function initGuestbook(){
     rows.forEach((entry, i) => {
       const date = entry.created_at ? new Date(entry.created_at) : null;
       const timestamp = date && !Number.isNaN(date.getTime()) ? date.toLocaleString() : "";
-      list.appendChild(h("article", { class: "note", style: `--ni:${i}` },
+      const card = h("article", { class: "note", style: `--ni:${i}` },
         h("p", { text: String(entry.text || "") }),
-        h("small", { text: `${String(entry.name || G.anonymous)}${timestamp ? ` · ${timestamp}` : ""}` })));
+        h("small", { text: `${String(entry.name || G.anonymous)}${timestamp ? ` · ${timestamp}` : ""}` }));
+      if(currentUser && (isOwner || entry.user_id === currentUser.id)){
+        const edit = h("button", { type: "button", text: G.editLabel, onclick: () => {
+          editingId = entry.id;
+          nameIn.value = String(entry.name || "");
+          textIn.value = String(entry.text || "");
+          send.textContent = G.saveUpdate;
+          cancel.hidden = false;
+          authStatus.textContent = G.messages.editing;
+          textIn.focus();
+        } });
+        const remove = h("button", { type: "button", text: G.deleteLabel, onclick: async () => {
+          if(!window.confirm(G.confirmRemove)) return;
+          hint.classList.remove("err");
+          hint.textContent = M.removing;
+          remove.disabled = true;
+          try{
+            await client.remove(entry.id);
+            if(editingId === entry.id) resetEditor();
+            entries = entries.filter((item) => item.id !== entry.id);
+            render(entries);
+            hint.textContent = M.removed;
+          }catch(error){
+            console.error("Could not remove the guestbook note.", error);
+            hint.classList.add("err");
+            hint.textContent = M.removeFailed;
+            remove.disabled = false;
+          }
+        } });
+        card.appendChild(h("div", { class: "note-actions" }, edit, remove));
+      }
+      list.appendChild(card);
     });
     empty.hidden = rows.length > 0;
+  }
+
+  function resetEditor(){
+    editingId = null;
+    nameIn.value = "";
+    textIn.value = "";
+    send.textContent = G.sendNew;
+    cancel.hidden = true;
+    authStatus.textContent = currentUser
+      ? (isOwner ? M.ownerSignedIn : M.signedIn)
+      : M.signedOut;
+  }
+
+  function updateAuthDisplay(){
+    authActions.hidden = Boolean(currentUser);
+    account.hidden = !currentUser;
+    if(currentUser){
+      authStatus.classList.remove("err");
+      userLabel.textContent = currentUser.email || currentUser.user_metadata?.full_name || M.signedIn;
+      authStatus.textContent = isOwner ? M.ownerSignedIn : M.signedIn;
+    }else{
+      userLabel.textContent = "";
+      authStatus.classList.toggle("err", authReturnError);
+      authStatus.textContent = authReturnError
+        ? (providerNotEnabled ? M.providerSetupRequired : M.oauthFailed)
+        : M.signedOut;
+    }
+    render(entries);
+  }
+
+  async function signIn(provider){
+    if(!authClient){
+      authStatus.classList.add("err");
+      authStatus.textContent = M.signInFailed;
+      return;
+    }
+    authStatus.classList.remove("err");
+    try{
+      const redirect = new URL(window.location.href);
+      redirect.search = "";
+      redirect.hash = "#guestbook";
+      const options = { redirectTo: redirect.toString() };
+      if(provider === "github") options.scopes = "read:user user:email";
+      if(provider === "google") options.queryParams = { prompt: "select_account" };
+      const { error } = await authClient.auth.signInWithOAuth({ provider, options });
+      if(error) throw error;
+    }catch(error){
+      console.error(`Could not start ${provider} sign-in.`, error);
+      authStatus.classList.add("err");
+      authStatus.textContent = M.signInFailed;
+    }
+  }
+
+  $("#gb-google").addEventListener("click", () => signIn("google"));
+  $("#gb-github").addEventListener("click", () => signIn("github"));
+  $("#gb-signout").addEventListener("click", async () => {
+    if(!authClient) return;
+    try{
+      const { error } = await authClient.auth.signOut();
+      if(error) throw error;
+      resetEditor();
+    }catch(error){
+      console.error("Could not sign out from the guestbook.", error);
+      authStatus.classList.add("err");
+      authStatus.textContent = M.signOutFailed;
+    }
+  });
+  cancel.addEventListener("click", resetEditor);
+
+  if(authClient){
+    authClient.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      isOwner = Boolean(currentUser?.email &&
+        currentUser.email.toLowerCase() === C.contact.email.toLowerCase());
+      if(!currentUser && editingId) resetEditor();
+      updateAuthDisplay();
+    });
+    const { data, error } = await authClient.auth.getSession();
+    if(error){
+      console.error("Could not read the guestbook sign-in session.", error);
+      authStatus.classList.add("err");
+      authStatus.textContent = M.signInFailed;
+    }else{
+      currentUser = data.session?.user || null;
+      isOwner = Boolean(currentUser?.email &&
+        currentUser.email.toLowerCase() === C.contact.email.toLowerCase());
+      updateAuthDisplay();
+    }
+  }else{
+    authActions.hidden = true;
+    authStatus.textContent = M.signInUnavailable;
+  }
+  if(authReturnError){
+    const cleanUrl = new URL(window.location.href);
+    ["error", "error_code", "error_description"].forEach((key) => cleanUrl.searchParams.delete(key));
+    history.replaceState(history.state, "", cleanUrl);
   }
 
   send.addEventListener("click", async () => {
@@ -1372,22 +1567,30 @@ async function initGuestbook(){
 
     send.disabled = true;
     hint.classList.remove("err");
-    hint.textContent = M.posting;
+    const wasEditing = Boolean(editingId);
+    hint.textContent = wasEditing ? M.updating : M.posting;
     try{
-      const entry = await client.add({
-        name: nameIn.value.trim().slice(0, 40) || G.anonymous,
-        text: text.slice(0, 280),
-      });
+      const name = nameIn.value.trim().slice(0, 40) ||
+        currentUser?.user_metadata?.full_name ||
+        currentUser?.email?.split("@")[0] ||
+        G.anonymous;
+      const entry = wasEditing
+        ? await client.update({ id: editingId, name, text: text.slice(0, 280) })
+        : await client.add({
+          name,
+          text: text.slice(0, 280),
+          userId: currentUser?.id || null,
+        });
       entries = [entry, ...entries.filter((item) => item.id !== entry.id)]
         .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at))
         .slice(0, 100);
       render(entries);
-      textIn.value = "";
-      hint.textContent = M.posted;
+      resetEditor();
+      hint.textContent = wasEditing ? M.updated : M.posted;
     }catch(error){
-      console.error("Could not post a guestbook note.", error);
+      console.error("Could not save the guestbook note.", error);
       hint.classList.add("err");
-      hint.textContent = M.postFailed;
+      hint.textContent = editingId ? M.updateFailed : M.postFailed;
     }finally{
       send.disabled = false;
     }

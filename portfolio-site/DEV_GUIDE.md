@@ -4,7 +4,7 @@
 
 - `index.html` contains the page markup, styles, and browser behavior.
 - `assistant-engine.js` contains Chloe's local, deterministic answer logic.
-- `guestbook-client.js` connects the public guestbook to Supabase REST.
+- `guestbook-client.js` connects the public guestbook to Supabase REST and auth.
 - `content.json` supplies the profile, projects, timeline, skills, page labels,
   contact details, and Chloe's welcome and fallback messages.
 - `assets/me.png` is the profile portrait.
@@ -16,12 +16,12 @@ fallback, and generates `cv.pdf` from the same content data. Preview the
 generated `build/` directory using a local static HTTP server.
 
 Chloe answers from portfolio data using local matching and curated responses;
-there is no model API call. The guestbook uses Supabase REST with public
-read/insert access protected by row-level security. The current Supabase
-project URL and publishable key are configured in `content.json`, and
-`supabase/guestbook.sql` provisions the table and policies. If the connection
-is removed, note fields remain editable and posting explains that database
-setup is required.
+there is no model API call. The guestbook uses Supabase Auth and REST. Public
+read/post and signed-in owner/author editing are protected by row-level
+security. Configure OAuth client credentials in Supabase, never in the page;
+the provider callback and redirect allowlist are described in the repository
+README. The current Supabase project URL and publishable key are configured in
+`content.json`, and `supabase/guestbook.sql` documents the complete schema.
 
 ## Design and content
 
