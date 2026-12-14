@@ -384,6 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 footer .lis{--s:22px;color:var(--accent)}
 footer .gh{display:inline-flex;color:var(--muted);transition:color .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 footer .gh:hover{color:var(--accent);transform:translateY(-2px)}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .rewind-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;transition:color .25s,border-color .25s}
 .rewind-btn:hover{color:var(--fg);border-color:var(--accent)}
 main.rewinding{animation:rewind 1.1s steps(18) both}
@@ -463,6 +464,7 @@ main.rewinding{animation:rewind 1.1s steps(18) both}
     <span class="lis" id="foot-icon" aria-hidden="true"></span>
     <span id="foot-text"></span>
     <a class="gh" id="gh" target="_blank" rel="noopener"></a>
+    <a class="gh" id="linkedin" target="_blank" rel="noopener"></a>
     <button class="rewind-btn" id="rewind" type="button"></button>
   </div>
 </footer>
@@ -544,6 +546,10 @@ main.rewinding{animation:rewind 1.1s steps(18) both}
       "github": {
         "label": "GitHub",
         "url": "https://github.com/celeste-strawberries"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ahmed-ridha-lazhari-083214394/"
       }
     },
     "loadError": "The page content could not load. Check that content.json is published next to the page.",
@@ -1002,7 +1008,7 @@ main.rewinding{animation:rewind 1.1s steps(18) both}
     "copyLabel": "Copy email",
     "copiedLabel": "Copied",
     "copyFallbackLabel": "Selected, press Ctrl+C",
-    "lede": "Aspiring AI engineer. Get in touch about projects or opportunities. GitHub: github.com/celeste-strawberries",
+    "lede": "Aspiring AI engineer. Get in touch about projects or opportunities. GitHub and LinkedIn profiles are below.",
     "note": {
       "text": "Hi! I'd like to talk about an AI role on your team.",
       "small": "Email is the best way to reach me."
@@ -1010,6 +1016,10 @@ main.rewinding{animation:rewind 1.1s steps(18) both}
     "github": {
       "label": "View my GitHub",
       "url": "https://github.com/celeste-strawberries"
+    },
+    "linkedin": {
+      "label": "View my LinkedIn",
+      "url": "https://www.linkedin.com/in/ahmed-ridha-lazhari-083214394/"
     }
   },
   "assistant": {
@@ -1251,7 +1261,9 @@ function buildContact(K){
       h("div", {},
         h("p", { class: "mail", id: "mail", text: K.email }),
         h("button", { class: "btn copy", id: "copy", type: "button", text: K.copyLabel }),
-        K.github ? h("a", { class: "btn", style: "margin:16px 0 0 10px", href: K.github.url, target: "_blank", rel: "noopener", text: K.github.label }) : null,
+        h("div", { class: "contact-links" },
+          K.github ? h("a", { class: "btn", href: K.github.url, target: "_blank", rel: "noopener", text: K.github.label }) : null,
+          K.linkedin ? h("a", { class: "btn", href: K.linkedin.url, target: "_blank", rel: "noopener", text: K.linkedin.label }) : null),
         h("p", { class: "lede", style: "margin-top:20px", text: K.lede })),
       h("div", { class: "note-card" }, K.note.text, h("small", { text: K.note.small }))));
 }
@@ -1308,6 +1320,11 @@ function buildChrome(){
   gh.setAttribute("aria-label", C.site.footer.github.label);
   gh.title = C.site.footer.github.label;
   gh.innerHTML = '<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  const linkedin = $("#linkedin");
+  linkedin.href = C.site.footer.linkedin.url;
+  linkedin.setAttribute("aria-label", C.site.footer.linkedin.label);
+  linkedin.title = C.site.footer.linkedin.label;
+  linkedin.textContent = C.site.footer.linkedin.label;
   const rw = $("#rewind");
   rw.textContent = "";
   rw.append(icon(C.site.footer.rewindIcon, 16), C.site.footer.rewindLabel);

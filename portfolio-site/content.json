@@ -48,6 +48,10 @@
       "github": {
         "label": "GitHub",
         "url": "https://github.com/celeste-strawberries"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ahmed-ridha-lazhari-083214394/"
       }
     },
     "loadError": "The page content could not load. Check that content.json is published next to the page.",
@@ -592,7 +596,7 @@
     "copyLabel": "Copy email",
     "copiedLabel": "Copied",
     "copyFallbackLabel": "Selected, press Ctrl+C",
-    "lede": "Aspiring AI engineer. Get in touch about projects or opportunities. GitHub: github.com/celeste-strawberries",
+    "lede": "Aspiring AI engineer. Get in touch about projects or opportunities. GitHub and LinkedIn profiles are below.",
     "note": {
       "text": "For AI engineering opportunities, get in touch by email.",
       "small": "Email is the preferred contact method."
@@ -600,6 +604,10 @@
     "github": {
       "label": "GitHub profile",
       "url": "https://github.com/celeste-strawberries"
+    },
+    "linkedin": {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/ahmed-ridha-lazhari-083214394/"
     }
   },
   "assistant": {

@@ -63,7 +63,7 @@
 
     if (matchesAny(q, ["email", "contact", "reach", "get in touch"])) {
       return {
-        text: `Contact Ahmed at ${content.contact.email}. GitHub: ${content.contact.github.url}`,
+        text: `Contact Ahmed at ${content.contact.email}. GitHub: ${content.contact.github.url}. LinkedIn: ${content.contact.linkedin.url}`,
         projectId: null,
       };
     }

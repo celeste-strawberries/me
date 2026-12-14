@@ -18,7 +18,9 @@ test("Chloe answers from project data and carries project context into follow-up
 
 test("Chloe answers skill and contact questions from portfolio data", () => {
   assert.match(answer("Where is FastAPI listed?", content).text, /Backend and APIs/);
-  assert.match(answer("How can someone get in touch?", content).text, /ahmedridha\.lazhari@esprit\.tn/);
+  const contact = answer("How can someone get in touch?", content).text;
+  assert.match(contact, /ahmedridha\.lazhari@esprit\.tn/);
+  assert.match(contact, /linkedin\.com\/in\/ahmed-ridha-lazhari-083214394/);
 });
 
 test("Chloe recognizes natural study questions and identifies Ahmed from profile facts", () => {
