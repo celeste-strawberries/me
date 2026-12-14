@@ -29,16 +29,33 @@ test("portfolio data has the sections required by the page and generated CV", ()
   }), /required profile or section data/);
 });
 
-test("skill tags have local logos and assistant facts match API skills", () => {
+test("skill tags have local logos and Chloe replaces the old Claude integration", () => {
   const tags = new Set(content.skills.groups.flatMap((group) => group.tags));
-  const facts = content.assistant.factsIntro.join(" ");
 
   assert.deepEqual(new Set(Object.keys(content.skills.icons)), tags);
   assert.equal(tags.has("discord.py"), false);
   for (const skill of ["Discord API", "REST APIs", "FastAPI"]) {
     assert.ok(tags.has(skill));
-    assert.ok(facts.includes(skill));
   }
+  assert.equal(content.assistant.name, "Chloe");
+  assert.doesNotMatch(JSON.stringify(content), /Claude/i);
+});
+
+test("guestbook Supabase configuration rejects incomplete or secret credentials", () => {
+  assert.throws(() => assertContent({
+    ...content,
+    guestbook: {
+      ...content.guestbook,
+      supabase: { url: "https://portfolio.supabase.co", publishableKey: "" },
+    },
+  }), /Configure both the Supabase URL and publishable key/);
+  assert.throws(() => assertContent({
+    ...content,
+    guestbook: {
+      ...content.guestbook,
+      supabase: { url: "https://portfolio.supabase.co", publishableKey: "sb_secret_private" },
+    },
+  }), /secret\/service-role key must never be published/);
 });
 
 test("portfolio copy is emoji-free and avoids first-person statements and placeholders", () => {
@@ -56,6 +73,10 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     await buildSite(outputDir);
     const html = fs.readFileSync(path.join(outputDir, "index.html"), "utf8");
     const publishedContent = JSON.parse(fs.readFileSync(path.join(outputDir, "content.json"), "utf8"));
+    const builtAssistantEngine = fs.readFileSync(path.join(outputDir, "assistant-engine.js"));
+    const sourceAssistantEngine = fs.readFileSync(path.join(root, "portfolio-site", "assistant-engine.js"));
+    const builtGuestbookClient = fs.readFileSync(path.join(outputDir, "guestbook-client.js"));
+    const sourceGuestbookClient = fs.readFileSync(path.join(root, "portfolio-site", "guestbook-client.js"));
     const builtIcons = fs.readdirSync(path.join(outputDir, "icons"))
       .filter((name) => name.endsWith(".svg"))
       .sort();
@@ -72,9 +93,16 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     assert.ok(html.includes(`"title":"${content.frames.title}"`));
     assert.match(html, /background:var\(--art\) center\/cover no-repeat/);
     assert.match(html, /S\.icons\[skill\]/);
+    assert.match(html, /src="assistant-engine\.js"/);
+    assert.match(html, /src="guestbook-client\.js"/);
+    assert.doesNotMatch(html, /textIn\.disabled\s*=/);
     assert.doesNotMatch(html, /\{\{SITE_[^}]+\}\}/);
+    assert.doesNotMatch(html, /Claude/i);
+    assert.equal(publishedContent.assistant.name, "Chloe");
     assert.deepEqual(builtIcons, templateIcons.slice().sort());
     assert.deepEqual(publishedContent, content);
+    assert.deepEqual(builtAssistantEngine, sourceAssistantEngine);
+    assert.deepEqual(builtGuestbookClient, sourceGuestbookClient);
     for (const iconPath of new Set(Object.values(content.skills.icons))) {
       assert.deepEqual(
         fs.readFileSync(path.join(outputDir, iconPath)),

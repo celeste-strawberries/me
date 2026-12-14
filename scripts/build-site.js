@@ -70,6 +70,30 @@ function assertContent(content) {
     }
   }
 
+  const supabase = content.guestbook?.supabase;
+  if (!supabase || typeof supabase.url !== "string" || typeof supabase.publishableKey !== "string") {
+    throw new Error("Guestbook content must include Supabase URL and publishable-key fields.");
+  }
+  const supabaseUrl = supabase.url.trim();
+  const publishableKey = supabase.publishableKey.trim();
+  if (Boolean(supabaseUrl) !== Boolean(publishableKey)) {
+    throw new Error("Configure both the Supabase URL and publishable key, or leave both empty.");
+  }
+  if (publishableKey.startsWith("sb_secret_") || publishableKey === "service_role") {
+    throw new Error("A Supabase secret/service-role key must never be published in the portfolio.");
+  }
+  if (supabaseUrl) {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(supabaseUrl);
+    } catch {
+      throw new Error("The Supabase guestbook URL is invalid.");
+    }
+    if (parsedUrl.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(parsedUrl.hostname)) {
+      throw new Error("The Supabase guestbook URL must use HTTPS.");
+    }
+  }
+
   const projectIds = new Set();
   for (const project of content.work.cases) {
     if (!project.id || projectIds.has(project.id) || !project.title || !project.summary ||
@@ -223,6 +247,8 @@ async function buildSite(outputDir = path.join(root, "build")) {
   fs.mkdirSync(outputDir, { recursive: true });
   fs.copyFileSync(path.join(sourceDir, "index.html"), path.join(outputDir, "index.html"));
   fs.copyFileSync(path.join(sourceDir, "content.json"), path.join(outputDir, "content.json"));
+  fs.copyFileSync(path.join(sourceDir, "assistant-engine.js"), path.join(outputDir, "assistant-engine.js"));
+  fs.copyFileSync(path.join(sourceDir, "guestbook-client.js"), path.join(outputDir, "guestbook-client.js"));
   fs.cpSync(path.join(sourceDir, "icons"), path.join(outputDir, "icons"), { recursive: true });
   fs.cpSync(path.join(sourceDir, "assets"), path.join(outputDir, "assets"), { recursive: true });
 
