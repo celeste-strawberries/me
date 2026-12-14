@@ -268,8 +268,7 @@ dialog.file::backdrop{background:rgba(5,8,10,.6);animation:fade .3s both}
   color:var(--ink);
   background:
     linear-gradient(90deg,transparent 0 34px,rgba(176,82,68,.28) 34px 35px,transparent 35px),
-    repeating-linear-gradient(to bottom,transparent 0 31px,rgba(67,105,135,.13) 31px 32px),
-    var(--paper);
+    linear-gradient(145deg,#f7f0e2,var(--paper) 58%,#ece3d1);
   border:1px solid rgba(29,34,37,.2);
   border-left:5px solid var(--accent);
   border-radius:3px 8px 8px 3px;
@@ -282,7 +281,7 @@ dialog.file::backdrop{background:rgba(5,8,10,.6);animation:fade .3s both}
 .gb-form textarea.field{
   min-height:152px;
   line-height:28px;
-  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(67,105,135,.14) 27px 28px);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(67,105,135,.1) 27px 28px);
   background-position:0 12px;
 }
 .gb-form .gb-auth{background:rgba(255,255,255,.48);border-color:rgba(29,34,37,.16);border-radius:4px}
@@ -308,11 +307,12 @@ input.field:focus,textarea.field:focus{border-color:var(--accent);outline:none;b
 .notes{display:grid;gap:14px;padding:4px 0}
 .note{
   position:relative;
-  padding:16px 20px 14px 50px;
+  min-height:92px;
+  padding:18px 20px 16px 50px;
   color:var(--ink);
   background:
     linear-gradient(90deg,transparent 0 34px,rgba(176,82,68,.28) 34px 35px,transparent 35px),
-    repeating-linear-gradient(to bottom,var(--paper) 0 27px,rgba(67,105,135,.13) 27px 28px);
+    linear-gradient(145deg,#f7f0e2,var(--paper) 58%,#ece3d1);
   border:1px solid rgba(29,34,37,.16);
   box-shadow:0 4px 12px rgba(0,0,0,.12);
 }
@@ -1240,8 +1240,9 @@ function buildGuestbook(G){
             h("span", { id: "gb-user-label" }),
             h("button", { class: "btn", id: "gb-signout", type: "button", text: G.signOut })),
           h("p", { id: "gb-auth-status", "aria-live": "polite", text: G.messages.signedOut })),
-        h("label", { for: "gb-name", text: G.nameLabel }),
-        h("input", { class: "field", id: "gb-name", maxlength: "40", placeholder: G.namePlaceholder }),
+        h("div", { id: "gb-name-field", hidden: true },
+          h("label", { for: "gb-name", text: G.nameLabel }),
+          h("input", { class: "field", id: "gb-name", maxlength: "40", placeholder: G.namePlaceholder })),
         h("label", { for: "gb-text", text: G.textLabel }),
         h("textarea", { class: "field", id: "gb-text", maxlength: "280", placeholder: G.textPlaceholder }),
         h("div", { class: "btns", style: "margin-top:16px" },
@@ -1444,6 +1445,7 @@ async function initGuestbook(){
   const G = C.guestbook, M = G.messages;
   const send = $("#gb-send"), hint = $("#gb-hint"), list = $("#gb-list"), empty = $("#gb-empty");
   const nameIn = $("#gb-name"), textIn = $("#gb-text");
+  const nameField = $("#gb-name-field");
   const authActions = $("#gb-auth-actions"), account = $("#gb-auth-account");
   const authStatus = $("#gb-auth-status"), userLabel = $("#gb-user-label");
   const googleButton = $("#gb-google"), githubButton = $("#gb-github");
@@ -1531,6 +1533,7 @@ async function initGuestbook(){
   function updateAuthDisplay(){
     authActions.hidden = Boolean(currentUser);
     account.hidden = !currentUser;
+    nameField.hidden = Boolean(currentUser);
     if(currentUser){
       authStatus.classList.remove("err");
       userLabel.textContent = currentUser.email || currentUser.user_metadata?.full_name || M.signedIn;
@@ -1614,6 +1617,7 @@ async function initGuestbook(){
     const { data, error } = await authClient.auth.getSession();
     if(error){
       console.error("Could not read the guestbook sign-in session.", error);
+      updateAuthDisplay();
       authStatus.classList.add("err");
       authStatus.textContent = M.signInFailed;
     }else{
@@ -1624,6 +1628,7 @@ async function initGuestbook(){
     }
   }else{
     authActions.hidden = true;
+    nameField.hidden = false;
     authStatus.textContent = M.signInUnavailable;
   }
   if(authReturnError){
@@ -1650,7 +1655,8 @@ async function initGuestbook(){
     const wasEditing = Boolean(editingId);
     hint.textContent = wasEditing ? M.updating : M.posting;
     try{
-      const name = nameIn.value.trim().slice(0, 40) ||
+      const enteredName = currentUser && !wasEditing ? "" : nameIn.value.trim().slice(0, 40);
+      const name = enteredName ||
         currentUser?.user_metadata?.full_name ||
         currentUser?.email?.split("@")[0] ||
         G.anonymous;
