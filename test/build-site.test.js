@@ -56,6 +56,7 @@ test("site build publishes the supplied page, portrait, icons, and a valid gener
     assert.ok(html.includes('class="grain"'));
     assert.ok(html.includes('class="burn"'));
     assert.ok(html.includes(`"title":"${content.frames.title}"`));
+    assert.match(html, /background:var\(--art\) center\/cover no-repeat/);
     assert.doesNotMatch(html, /\{\{SITE_[^}]+\}\}/);
     assert.deepEqual(builtIcons, templateIcons.slice().sort());
     assert.deepEqual(publishedContent, content);
