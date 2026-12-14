@@ -1386,6 +1386,7 @@ async function initGuestbook(){
   const nameIn = $("#gb-name"), textIn = $("#gb-text");
   const authActions = $("#gb-auth-actions"), account = $("#gb-auth-account");
   const authStatus = $("#gb-auth-status"), userLabel = $("#gb-user-label");
+  const googleButton = $("#gb-google"), githubButton = $("#gb-github");
   const cancel = $("#gb-cancel");
   const authReturnParams = new URLSearchParams(window.location.search);
   const authReturnError = authReturnParams.has("error");
@@ -1491,7 +1492,23 @@ async function initGuestbook(){
       return;
     }
     authStatus.classList.remove("err");
+    googleButton.disabled = true;
+    githubButton.disabled = true;
+    authStatus.textContent = M.checkingProvider;
     try{
+      const settingsResponse = await fetch(`${G.supabase.url}/auth/v1/settings`, {
+        headers: { apikey: G.supabase.publishableKey },
+      });
+      if(!settingsResponse.ok) throw new Error(`Supabase auth settings returned HTTP ${settingsResponse.status}`);
+      const settings = await settingsResponse.json();
+      if(typeof settings.external?.[provider] !== "boolean") {
+        throw new Error(`Supabase auth settings did not include ${provider} provider status`);
+      }
+      if(!settings.external[provider]){
+        authStatus.classList.add("err");
+        authStatus.textContent = M.providerSetupRequired;
+        return;
+      }
       const redirect = new URL(window.location.href);
       redirect.search = "";
       redirect.hash = "#guestbook";
@@ -1504,11 +1521,14 @@ async function initGuestbook(){
       console.error(`Could not start ${provider} sign-in.`, error);
       authStatus.classList.add("err");
       authStatus.textContent = M.signInFailed;
+    }finally{
+      googleButton.disabled = false;
+      githubButton.disabled = false;
     }
   }
 
-  $("#gb-google").addEventListener("click", () => signIn("google"));
-  $("#gb-github").addEventListener("click", () => signIn("github"));
+  googleButton.addEventListener("click", () => signIn("google"));
+  githubButton.addEventListener("click", () => signIn("github"));
   $("#gb-signout").addEventListener("click", async () => {
     if(!authClient) return;
     try{
